@@ -1,0 +1,1458 @@
+<!-- Roseanne.html -->
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ROSEANNE: THE MOBILE TRIVIA GAME - Life, Laughs &amp; Lanford Quizzes</title>
+  <style>
+    /* =====================================================================
+       COLOR PALETTE & DESIGN TOKENS
+    ===================================================================== */
+    :root {
+      --afghan-amber: #E29413;
+      --conner-red: #A8201A;
+      --lobo-neon: #E63946;
+      --lanford-denim: #2B4C7E;
+      --wellman-teal: #1D4E3D;
+      --kitchen-cream: #F5EBE0;
+      --wood-dark: #4A2C1D;
+      --ink: #2A1E17;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* FULL SCREEN MOBILE LAYOUT (NO FAKE PHONE FRAME) */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--kitchen-cream);
+      color: var(--ink);
+      font-family: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .font-retro {
+      font-family: 'Cooper Black', 'Georgia', serif;
+      letter-spacing: 0.4px;
+    }
+
+    /* Main App Container: 100% Full Viewport */
+    #app-frame {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--kitchen-cream);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* Inner responsive column so content stays comfortably centered on wide screens */
+    .inner-col {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       PURE-CSS TEXTURES & PATTERNS (Zero External Assets)
+    ===================================================================== */
+    .afghan-strip {
+      height: 26px;
+      width: 100%;
+      flex-shrink: 0;
+      background-color: #4A2C1D;
+      background-image:
+        radial-gradient(circle, #E29413 0 18%, transparent 19%),
+        radial-gradient(circle, #A8201A 18% 36%, transparent 37%),
+        radial-gradient(circle, #F5EBE0 36% 52%, transparent 53%),
+        radial-gradient(circle, #1D4E3D 52% 68%, transparent 69%),
+        radial-gradient(circle, #2B4C7E 68% 82%, transparent 83%);
+      background-size: 26px 26px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.38), inset 0 -2px 4px rgba(0,0,0,0.38);
+    }
+
+    .bg-plaid-red {
+      background-color: var(--conner-red);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(226,148,19,0.22) 0px, rgba(226,148,19,0.22) 4px, transparent 4px, transparent 16px, rgba(20,10,10,0.28) 16px, rgba(20,10,10,0.28) 22px, transparent 22px, transparent 32px),
+        repeating-linear-gradient(90deg, rgba(226,148,19,0.22) 0px, rgba(226,148,19,0.22) 4px, transparent 4px, transparent 16px, rgba(20,10,10,0.28) 16px, rgba(20,10,10,0.28) 22px, transparent 22px, transparent 32px);
+    }
+
+    .bg-denim {
+      background-color: #1F3961;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(43,76,126,0.96) 0%, rgba(20,38,68,0.98) 100%);
+      background-size: 6px 6px, 100% 100%;
+    }
+
+    .card-cream {
+      background-color: var(--kitchen-cream);
+      background-image: radial-gradient(rgba(124,74,45,0.06) 1px, transparent 0);
+      background-size: 10px 10px;
+    }
+
+    /* =====================================================================
+       SCREENS
+    ===================================================================== */
+    .screen {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       LOGO & BUTTONS
+    ===================================================================== */
+    .main-logo {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #F8B63B 0%, #E29413 100%);
+      color: #4A1C09;
+      border: 3px solid #7A3E00;
+      box-shadow: 0 5px 0 #7A3E00, 0 8px 14px rgba(0,0,0,0.22);
+      border-radius: 16px;
+      font-weight: 900;
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .btn-amber:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #7A3E00;
+    }
+
+    .btn-cream {
+      background: linear-gradient(180deg, #FFFBF5 0%, #EFE2D2 100%);
+      color: #3E2723;
+      border: 2.5px solid #8D6E63;
+      box-shadow: 0 4px 0 #8D6E63, 0 5px 10px rgba(0,0,0,0.14);
+      border-radius: 14px;
+      font-weight: 800;
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .btn-cream:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #8D6E63;
+    }
+
+    .btn-teal {
+      background: linear-gradient(180deg, #286B54 0%, #1D4E3D 100%);
+      color: #FFFBF5;
+      border: 2.5px solid #0E2A20;
+      box-shadow: 0 4px 0 #0E2A20, 0 5px 10px rgba(0,0,0,0.2);
+      border-radius: 14px;
+      font-weight: 800;
+    }
+    .btn-teal:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0E2A20;
+    }
+
+    /* Top HUD Bar */
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 6px;
+    }
+    .hud-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFBF5;
+      border: 2px solid #7A3E00;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    }
+    .hud-pill.hearts {
+      border-color: var(--conner-red);
+      color: var(--conner-red);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    .sound-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: #FFFBF5;
+      border: 2px solid #8D6E63;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    }
+
+    /* =====================================================================
+       CSS-ILLUSTRATED CONNER LIVING ROOM COUCH & AFGHAN
+    ===================================================================== */
+    .couch-scene {
+      position: relative;
+      width: 276px;
+      height: 118px;
+      margin: 12px auto 18px;
+    }
+    .couch-back {
+      position: absolute;
+      bottom: 34px;
+      left: 20px;
+      width: 236px;
+      height: 68px;
+      border-radius: 18px 18px 8px 8px;
+      border: 3px solid #3D1F12;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,0.22);
+    }
+    .couch-afghan {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 66px;
+      border-radius: 4px 4px 10px 10px;
+      border: 2px solid var(--ink);
+      border-top: none;
+      background-color: #4A2C1D;
+      background-image:
+        radial-gradient(circle, #F5EBE0 0 16%, #E29413 17% 36%, #A8201A 37% 56%, #1D4E3D 57% 76%, #2B4C7E 77% 94%);
+      background-size: 29.5px 33px;
+      box-shadow: 0 5px 8px rgba(0,0,0,0.35);
+      z-index: 4;
+    }
+    .couch-seat {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      width: 244px;
+      height: 36px;
+      border-radius: 10px;
+      border: 3px solid #3D1F12;
+      display: flex;
+      overflow: hidden;
+      z-index: 3;
+      box-shadow: 0 4px 0 #26120A;
+    }
+    .couch-cushion {
+      flex: 1;
+      border-right: 2px solid rgba(61,31,18,0.65);
+    }
+    .couch-cushion:last-child { border-right: none; }
+    .couch-arm {
+      position: absolute;
+      bottom: 14px;
+      width: 30px;
+      height: 54px;
+      border-radius: 14px 14px 6px 6px;
+      border: 3px solid #3D1F12;
+      z-index: 5;
+      box-shadow: inset -4px 0 0 rgba(0,0,0,0.2);
+    }
+    .couch-arm.left { left: 2px; }
+    .couch-arm.right { right: 2px; }
+    .couch-leg {
+      position: absolute;
+      bottom: 2px;
+      width: 14px;
+      height: 14px;
+      background: #3D1F12;
+      border-radius: 0 0 4px 4px;
+    }
+    .couch-leg.left { left: 24px; }
+    .couch-leg.right { right: 24px; }
+
+    /* Home Content Layout */
+    .home-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px 18px;
+      text-align: center;
+    }
+    .subtitle-pill {
+      display: inline-block;
+      background: var(--conner-red);
+      color: var(--kitchen-cream);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .game-sub-banner {
+      background: #FFFBF5;
+      border: 2px solid var(--conner-red);
+      color: var(--conner-red);
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 3px 12px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .home-actions {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-play {
+      padding: 15px 20px;
+      font-size: 24px;
+      letter-spacing: 0.8px;
+    }
+    .btn-sec {
+      padding: 12px 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* =====================================================================
+       LANFORD TOUR MAP
+    ===================================================================== */
+    .map-screen {
+      background: linear-gradient(180deg, #9AD0EC 0%, #D9EDBF 30%, #87C07D 100%);
+    }
+    .map-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--wellman-teal);
+      border-bottom: 4px solid #0E2A20;
+      color: var(--kitchen-cream);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    .map-summary {
+      margin: 14px auto 8px;
+      padding: 10px 14px;
+      width: calc(100% - 28px);
+      max-width: 480px;
+      background: rgba(255,251,245,0.95);
+      border: 2px solid var(--wellman-teal);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .map-progress-wrap {
+      width: calc(100% - 28px);
+      max-width: 480px;
+      margin: 0 auto 10px;
+      height: 10px;
+      background: rgba(29,78,61,0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid var(--wellman-teal);
+    }
+    .map-progress-fill {
+      height: 100%;
+      background: var(--afghan-amber);
+      transition: width 0.3s ease;
+    }
+    .map-nodes {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 8px 16px 24px;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .map-node {
+      width: 82%;
+      max-width: 300px;
+      text-align: left;
+      border-radius: 18px;
+      padding: 12px 14px;
+      border: 3px solid var(--wellman-teal);
+      background: #FFFBF5;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+      transition: transform 0.1s;
+    }
+    .map-node:active { transform: scale(0.97); }
+    .map-node.left { align-self: flex-start; }
+    .map-node.right { align-self: flex-end; }
+    .map-node.locked {
+      background: #E5E0D8;
+      border-color: #7D756D;
+      opacity: 0.78;
+    }
+    .map-node-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .map-node-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--afghan-amber);
+      border: 2px solid #7A3E00;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .map-node.locked .map-node-icon {
+      background: #BDB7AE;
+      border-color: #6E675F;
+    }
+    .map-node-foot {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #D7CCC8;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       GAMEPLAY SCREEN
+    ===================================================================== */
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+      color: #FFFFFF;
+    }
+    .game-progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(0,0,0,0.32);
+      flex-shrink: 0;
+    }
+    .game-progress-fill {
+      height: 100%;
+      background: var(--afghan-amber);
+      transition: width 0.3s ease;
+    }
+    .timer-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 12px 0 6px;
+    }
+    .timer-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .timer-inner {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--kitchen-cream);
+      border: 2px solid #7A3E00;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .timer-urgent { animation: pulseUrgent 0.6s infinite; }
+
+    .question-frame {
+      margin: 6px auto 12px;
+      padding: 10px;
+      width: calc(100% - 28px);
+      max-width: 480px;
+      border-radius: 18px;
+      border: 2px solid #3D1F12;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.32);
+    }
+    .question-card {
+      border-radius: 12px;
+      padding: 16px;
+      min-height: 105px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid #C8B29C;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: calc(100% - 28px);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFE5D8 100%);
+      color: var(--ink);
+      border: 2.5px solid #B6A492;
+      box-shadow: 0 3px 0 #9E8A76;
+      font-size: 14px;
+      font-weight: 800;
+      transition: all 0.14s ease;
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--lanford-denim);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.hunch {
+      border-color: var(--lobo-neon);
+      box-shadow: 0 0 12px rgba(230,57,70,0.75), 0 3px 0 #9E8A76;
+    }
+    .option-btn.correct {
+      background: linear-gradient(180deg, #2B7A5F 0%, #1D4E3D 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #A7F3D0 !important;
+      box-shadow: 0 0 14px rgba(29,78,61,0.7), 0 3px 0 #0F2D22 !important;
+    }
+    .option-btn.wrong {
+      background: linear-gradient(180deg, #C82E27 0%, #A8201A 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #FCA5A5 !important;
+      box-shadow: 0 0 12px rgba(168,32,26,0.65), 0 3px 0 #6B120E !important;
+    }
+    .option-btn.eliminated {
+      opacity: 0.25;
+      text-decoration: line-through;
+      pointer-events: none;
+    }
+
+    .feedback-box {
+      display: none;
+      width: calc(100% - 28px);
+      max-width: 480px;
+      margin: 12px auto 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FFFBF5;
+      color: var(--ink);
+      border: 2.5px solid var(--afghan-amber);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.28);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .feedback-box.show { display: flex; }
+
+    .lifelines-bar {
+      margin-top: auto;
+      padding: 10px 14px 14px;
+      background: rgba(0,0,0,0.26);
+      border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    .lifelines-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .ll-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1F3961;
+      border: 2px solid var(--afghan-amber);
+      color: var(--kitchen-cream);
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+      gap: 3px;
+    }
+    .ll-btn.jackie { border-color: var(--lobo-neon); }
+    .ll-btn.fifty { border-color: var(--kitchen-cream); }
+    .ll-btn.pass { border-color: #286B54; }
+    .ll-btn:disabled {
+      opacity: 0.35;
+      filter: grayscale(1);
+      cursor: default;
+    }
+
+    /* =====================================================================
+       RESULTS, BADGES & MODALS
+    ===================================================================== */
+    .results-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .score-card {
+      width: 100%;
+      max-width: 340px;
+      background: #FFFBF5;
+      border: 2.5px solid #7A3E00;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .score-tile {
+      background: var(--kitchen-cream);
+      border: 1.5px solid #C8B29C;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .badge-card {
+      background: #FFFBF5;
+      border: 2.5px solid var(--afghan-amber);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    .badge-card.locked {
+      background: #EAEAEA;
+      border-color: #BDBDBD;
+      opacity: 0.65;
+      filter: grayscale(1);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,10,8,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFBF5;
+      border: 4px solid var(--conner-red);
+      border-radius: 22px;
+      padding: 20px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+
+    #toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background: var(--wellman-teal);
+      color: var(--kitchen-cream);
+      border: 2px solid var(--afghan-amber);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 13px;
+      z-index: 100;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      transition: transform 0.22s ease;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="app-frame">
+    <div id="toast">Message</div>
+
+    <!-- SCREEN 1: HOME -->
+    <section id="screen-home" class="screen active card-cream">
+      <div class="afghan-strip"></div>
+
+      <div class="hud-bar inner-col">
+        <div class="hud-pill"><span>💵</span><span id="hud-cash">$150</span></div>
+        <div class="hud-pill hearts" id="hud-hearts">❤️❤️❤️❤️❤️</div>
+        <button class="sound-btn" onclick="toggleSound()" title="Mute / Unmute"><span id="sound-icon">🔊</span></button>
+      </div>
+
+      <div class="home-body inner-col">
+        <div class="subtitle-pill">Life, Laughs &amp; Lanford Quizzes</div>
+        <img src="roselogo.svg" alt="Roseanne" class="main-logo" />
+        <div class="game-sub-banner">The Mobile Trivia Game</div>
+
+        <div class="couch-scene" aria-hidden="true">
+          <div class="couch-back bg-plaid-red"></div>
+          <div class="couch-afghan"></div>
+          <div class="couch-arm left bg-plaid-red"></div>
+          <div class="couch-arm right bg-plaid-red"></div>
+          <div class="couch-seat">
+            <div class="couch-cushion bg-plaid-red"></div>
+            <div class="couch-cushion bg-plaid-red"></div>
+            <div class="couch-cushion bg-plaid-red"></div>
+          </div>
+          <div class="couch-leg left"></div>
+          <div class="couch-leg right"></div>
+        </div>
+
+        <div class="home-actions">
+          <button class="btn-amber btn-play font-retro" onclick="playCurrentLevel()">PLAY QUIZ!</button>
+          <div class="home-grid">
+            <button class="btn-cream btn-sec" onclick="showScreen('screen-map')">🗺️ Lanford Map</button>
+            <button class="btn-cream btn-sec" onclick="startDailyChallenge()">📅 Daily Quiz</button>
+          </div>
+          <button class="btn-cream btn-sec" onclick="showScreen('screen-badges')">🏆 Badges &amp; Trophies</button>
+        </div>
+      </div>
+
+      <div class="afghan-strip"></div>
+    </section>
+
+    <!-- SCREEN 2: LANFORD TOUR MAP -->
+    <section id="screen-map" class="screen map-screen">
+      <div class="map-header">
+        <button class="btn-cream" style="padding:6px 12px;font-size:12px;" onclick="showScreen('screen-home')">← Home</button>
+        <div class="font-retro" style="color:var(--afghan-amber);font-size:19px;">Lanford Tour</div>
+        <button id="btn-test-unlock" class="btn-amber" style="padding:6px 10px;font-size:10px;border-width:2px;box-shadow:0 2px 0 #7A3E00;" onclick="toggleTestUnlock()">🔓 Unlock All</button>
+      </div>
+
+      <div class="map-summary">
+        <div>
+          <div style="font-size:10px;font-weight:900;color:#6D4C41;text-transform:uppercase;">Stars</div>
+          <div id="map-total-stars" style="font-size:15px;font-weight:900;color:var(--wellman-teal);">0 / 15</div>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:900;color:#6D4C41;text-transform:uppercase;">Conner Cash</div>
+          <div id="map-cash" style="font-size:15px;font-weight:900;color:var(--wellman-teal);">$150</div>
+        </div>
+        <button class="btn-amber" style="padding:6px 10px;font-size:11px;border-width:2px;box-shadow:0 2px 0 #7A3E00;" onclick="showScreen('screen-badges')">🏆 Badges</button>
+      </div>
+
+      <div class="map-progress-wrap">
+        <div id="map-progress-fill" class="map-progress-fill" style="width:0%;"></div>
+      </div>
+
+      <div id="map-nodes" class="map-nodes"></div>
+
+      <div style="text-align:center;padding:0 0 22px;">
+        <button onclick="resetProgress()" style="background:rgba(255,251,245,0.85);border:1.5px solid var(--wellman-teal);color:var(--wellman-teal);border-radius:999px;padding:5px 14px;font-size:11px;font-weight:800;">
+          Reset Saved Progress
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: TRIVIA GAMEPLAY -->
+    <section id="screen-game" class="screen bg-denim">
+      <div class="game-header">
+        <button onclick="exitToMap()" style="background:rgba(255,255,255,0.16);color:#fff;border:none;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;">← Map</button>
+        <div style="text-align:center;">
+          <div id="game-level-title" style="font-size:10px;font-weight:900;letter-spacing:1.2px;color:#F8B63B;">CONNER HOUSE</div>
+          <div id="game-q-counter" style="font-size:14px;font-weight:900;">Question 1 / 20</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.3);padding:5px 10px;border-radius:999px;font-size:12px;" id="game-hearts">❤️❤️❤️❤️❤️</div>
+      </div>
+
+      <div class="game-progress-track">
+        <div id="game-progress-bar" class="game-progress-fill" style="width:5%;"></div>
+      </div>
+
+      <div class="timer-wrap">
+        <div id="timer-ring" class="timer-ring" style="background:conic-gradient(#E29413 360deg, rgba(255,255,255,0.2) 0deg);">
+          <div class="timer-inner">
+            <span id="timer-text" style="font-size:18px;font-weight:900;line-height:1;">20</span>
+            <span style="font-size:8px;font-weight:900;color:var(--conner-red);text-transform:uppercase;">sec</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-frame bg-plaid-red">
+        <div id="question-text" class="question-card card-cream">Loading question...</div>
+      </div>
+
+      <div id="options-container" class="options-list"></div>
+
+      <div id="feedback-box" class="feedback-box">
+        <div>
+          <div id="feedback-title" style="font-size:12px;font-weight:900;text-transform:uppercase;">Correct!</div>
+          <div id="feedback-fact" style="font-size:12px;font-weight:700;color:#4E342E;margin-top:2px;"></div>
+        </div>
+        <button class="btn-amber" style="padding:10px 14px;font-size:12px;white-space:nowrap;" onclick="nextQuestion()">Next →</button>
+      </div>
+
+      <div class="lifelines-bar">
+        <div style="text-align:center;font-size:10px;font-weight:900;color:rgba(255,255,255,0.72);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;">Lifelines (1 use each per level)</div>
+        <div class="lifelines-grid">
+          <button id="ll-dan" class="ll-btn" onclick="useLifeline('dan')"><span style="font-size:19px;">🧔</span><span>Ask Dan</span></button>
+          <button id="ll-jackie" class="ll-btn jackie" onclick="useLifeline('jackie')"><span style="font-size:19px;">👩</span><span>Jackie</span></button>
+          <button id="ll-fifty" class="ll-btn fifty" onclick="useLifeline('fifty')"><span style="font-size:19px;">🐔</span><span>50 / 50</span></button>
+          <button id="ll-pass" class="ll-btn pass" onclick="useLifeline('pass')"><span style="font-size:19px;">⏭️</span><span>Pass</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: BADGES & TROPHIES -->
+    <section id="screen-badges" class="screen card-cream">
+      <div class="map-header" style="background:var(--conner-red);border-bottom-color:#5C100C;">
+        <button class="btn-cream" style="padding:6px 12px;font-size:12px;" onclick="showScreen('screen-home')">← Home</button>
+        <div class="font-retro" style="color:var(--afghan-amber);font-size:19px;">Badges &amp; Trophies</div>
+        <div style="width:62px;"></div>
+      </div>
+      <div id="badges-grid" class="badges-grid"></div>
+      <div class="afghan-strip" style="margin-top:auto;"></div>
+    </section>
+
+    <!-- SCREEN 5: LEVEL RESULTS -->
+    <section id="screen-results" class="screen card-cream">
+      <div class="afghan-strip"></div>
+      <div class="results-body inner-col">
+        <div id="res-stars" style="font-size:46px;letter-spacing:4px;">⭐⭐⭐</div>
+        <h2 id="res-heading" class="font-retro" style="color:var(--conner-red);font-size:30px;margin:6px 0 2px;">Level Complete!</h2>
+        <div id="res-level-name" style="font-size:12px;font-weight:900;color:var(--wellman-teal);text-transform:uppercase;letter-spacing:1.2px;">Conner House</div>
+
+        <div class="score-card">
+          <div class="score-grid">
+            <div class="score-tile">
+              <div style="font-size:10px;font-weight:900;color:#6D4C41;text-transform:uppercase;">Score</div>
+              <div id="res-score" style="font-size:24px;font-weight:900;">18 / 20</div>
+            </div>
+            <div class="score-tile">
+              <div style="font-size:10px;font-weight:900;color:#6D4C41;text-transform:uppercase;">Cash Earned</div>
+              <div id="res-cash" style="font-size:24px;font-weight:900;color:var(--wellman-teal);">+$180</div>
+            </div>
+          </div>
+          <div id="res-badge-box" style="display:none;margin-top:12px;padding:10px;border-radius:12px;background:rgba(226,148,19,0.18);border:2px solid var(--afghan-amber);align-items:center;gap:10px;text-align:left;">
+            <span id="res-badge-icon" style="font-size:28px;">🏆</span>
+            <div>
+              <div style="font-size:10px;font-weight:900;color:var(--conner-red);text-transform:uppercase;">Badge Unlocked!</div>
+              <div id="res-badge-name" style="font-size:14px;font-weight:900;">Couch Potato</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-actions">
+          <button id="btn-next-level" class="btn-amber btn-play font-retro" style="font-size:20px;padding:12px;" onclick="goNextLevel()">Next Level →</button>
+          <button class="btn-teal btn-sec" onclick="replayLevel()">↺ Replay Level</button>
+          <button class="btn-cream btn-sec" onclick="showScreen('screen-map')">🗺️ Back to Map</button>
+        </div>
+      </div>
+      <div class="afghan-strip"></div>
+    </section>
+
+    <!-- MODAL: LIFELINE HINT -->
+    <div id="modal-lifeline" class="modal-backdrop">
+      <div class="modal-box">
+        <div id="ll-modal-icon" style="font-size:48px;margin-bottom:6px;">🧔</div>
+        <h3 id="ll-modal-title" class="font-retro" style="color:var(--conner-red);font-size:24px;margin:0 0 10px;">Ask Dan</h3>
+        <div id="ll-modal-body" style="font-size:14px;font-weight:700;color:#3E2723;margin-bottom:16px;"></div>
+        <button class="btn-amber" style="width:100%;padding:12px;font-size:14px;" onclick="closeModal('modal-lifeline')">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* 1. WEB AUDIO SYNTH SOUND EFFECTS */
+    let soundEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(freq, duration = 0.12, type = 'triangle', vol = 0.12) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+    const sfxClick = () => playTone(440, 0.05, 'sine', 0.08);
+    const sfxCorrect = () => { playTone(523, 0.1); setTimeout(() => playTone(659, 0.1), 80); setTimeout(() => playTone(784, 0.2), 160); };
+    const sfxWrong = () => { playTone(220, 0.14, 'sawtooth', 0.08); setTimeout(() => playTone(165, 0.25, 'sawtooth', 0.08), 110); };
+    const sfxWin = () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.18), i * 100));
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) sfxClick();
+      showToast(soundEnabled ? 'Sound On' : 'Sound Muted');
+    }
+
+    /* 2. BADGES */
+    const BADGES = [
+      { id: 'couch_potato', name: 'Couch Potato', icon: '🛋️', desc: 'Complete Level 1: Conner House' },
+      { id: 'wellman_emp', name: 'Wellman Employee', icon: '🏭', desc: 'Complete Level 2: Wellman Plastics' },
+      { id: 'lobo_league', name: 'Lobo League', icon: '🐺', desc: 'Complete Level 3: The Lobo Lounge' },
+      { id: 'lunch_box', name: 'Lunch Box Regular', icon: '🍔', desc: 'Complete Level 4: The Lunch Box' },
+      { id: 'lanford_champ', name: 'Lanford Lanes Champion', icon: '🏆', desc: 'Complete Level 5: Lanford Lanes' },
+      { id: 'conner_mechanic', name: 'Conner Mechanic', icon: '🔧', desc: 'Score 18+ on any level' }
+    ];
+
+    /* 3. 100 FACT-CHECKED ROSEANNE TRIVIA QUESTIONS (20 PER LEVEL) */
+    const LEVELS = [
+      {
+        id: 1, name: 'Conner House', subtitle: 'Easy • Questions 1–20', icon: '🏠', badgeId: 'couch_potato', align: 'left',
+        questions: [
+          { q: "In what fictional Illinois town is the Roseanne series set?", o: ["Lanford", "Springfield", "Joliet", "Peoria"], a: 0, f: "Lanford, Illinois is a fictional blue-collar town inspired by real Midwest communities." },
+          { q: "What is the name of Roseanne and Dan's youngest biological son?", o: ["D.J. (David Jacob)", "Mark", "David", "Jerry"], a: 0, f: "Played by Michael Fishman, D.J. Conner was the youngest of the original three kids." },
+          { q: "Who plays Roseanne Conner's husband, Dan Conner?", o: ["John Goodman", "Brian Dennehy", "Tom Arnold", "Martin Mull"], a: 0, f: "John Goodman earned 7 Emmy nominations for playing Dan Conner." },
+          { q: "What is Roseanne's younger sister's name?", o: ["Jackie Harris", "Nancy Bartlett", "Arlene Conner", "Darlene Harris"], a: 0, f: "Jackie Harris is Roseanne's loyal, neurotic younger sister." },
+          { q: "Which actor plays the family's middle child, Darlene Conner?", o: ["Sara Gilbert", "Lecy Goranson", "Sarah Chalke", "Laurie Metcalf"], a: 0, f: "Sara Gilbert brought Darlene's iconic deadpan sarcasm to life." },
+          { q: "What colorful homemade item is draped over the back of the Conners' couch?", o: ["A granny-square crochet afghan", "A denim quilt", "A red plaid blanket", "A floral tapestry"], a: 0, f: "The colorful crochet granny-square afghan became an iconic TV prop." },
+          { q: "What is the name of the Conners' eldest daughter?", o: ["Becky Conner", "Darlene Conner", "Bonnie Conner", "Molly Conner"], a: 0, f: "Becky was the smart, image-conscious older sister." },
+          { q: "What is the name of the Conners' favorite local bar and hangout?", o: ["The Lobo Lounge", "The Lunch Box", "Lanford Tavern", "Wellman Pub"], a: 0, f: "The Lobo Lounge was the go-to spot for beer, darts, and venting." },
+          { q: "What is Dan Conner's primary trade throughout the series?", o: ["Drywall contractor & mechanic", "High school coach", "Auto salesman", "Electrician"], a: 0, f: "Dan ran a drywall business, a bike shop, and later worked as a city mechanic." },
+          { q: "Who plays Roseanne's sister, Jackie Harris?", o: ["Laurie Metcalf", "Sandra Bernhard", "Natalie West", "Estelle Parsons"], a: 0, f: "Laurie Metcalf won three consecutive Emmys for playing Jackie." },
+          { q: "What is the name of the restaurant Roseanne, Jackie, and Nancy open?", o: ["The Lunch Box", "The Lobo Lounge", "Rodbell's Diner", "Lanford Eats"], a: 0, f: "The Lunch Box opened in Season 5 serving loose meat sandwiches." },
+          { q: "What is the name of Roseanne and Jackie's overbearing mother?", o: ["Beverly Harris", "Audrey Conner", "Crystal Anderson", "Nana Mary"], a: 0, f: "Beverly's dramatic visits always put Roseanne and Jackie on edge." },
+          { q: "Which character marries Becky Conner after they elope in Season 5?", o: ["Mark Healy", "David Healy", "Chip Lang", "Jimmy Meltrigger"], a: 0, f: "Becky and Mark eloped to Las Vegas in the Season 5 premiere." },
+          { q: "Which character marries Darlene Conner?", o: ["David Healy", "Mark Healy", "Fisher", "Kevin"], a: 0, f: "Darlene and David tied the knot in Season 8." },
+          { q: "What is the plastics factory where Roseanne and Jackie work in Season 1?", o: ["Wellman Plastics", "Lanford Plastics", "Midwest Molding", "Rodbell's Manufacturing"], a: 0, f: "The Season 1 walkout at Wellman Plastics is a classic highlight." },
+          { q: "What sport is the family frequently shown playing in the Lanford league?", o: ["Bowling", "Softball", "Basketball", "Darts"], a: 0, f: "Friday night bowling at Lanford Lanes was a staple for the Conners." },
+          { q: "What is the street address of the Conner house?", o: ["714 Delaware Street", "420 Main Street", "112 Oak Avenue", "808 Wellman Road"], a: 0, f: "The real exterior house used in establishing shots is in Evansville, Indiana." },
+          { q: "What are Roseanne's maiden name and married last name?", o: ["Harris and Conner", "Conner and Harris", "Healy and Conner", "Miller and Conner"], a: 0, f: "Roseanne grew up a Harris before marrying Dan Conner." },
+          { q: "In what year did the original Roseanne series premiere on ABC?", o: ["1988", "1985", "1990", "1992"], a: 0, f: "Roseanne premiered on October 18, 1988 and became a #1 hit." },
+          { q: "What iconic sound plays during the opening credits?", o: ["A harmonica theme & Roseanne's laugh", "A saxophone solo", "A piano rag", "An electric guitar riff"], a: 0, f: "The bluesy harmonica riff followed by Roseanne's laugh is iconic." }
+        ]
+      },
+      {
+        id: 2, name: 'Wellman Plastics', subtitle: 'Easy–Med • Questions 21–40', icon: '🏭', badgeId: 'wellman_emp', align: 'right',
+        questions: [
+          { q: "Who is Roseanne's coworker and best friend at Wellman Plastics in Season 1?", o: ["Crystal Anderson", "Leon Carp", "Arnie Thomas", "Chuck Mitchell"], a: 0, f: "Crystal worked alongside Roseanne and Jackie on the assembly line." },
+          { q: "Who was the charming foreman at Wellman Plastics whom Jackie briefly dated?", o: ["Booker Brooks", "Chuck Mitchell", "Leon Carp", "Gary"], a: 0, f: "Booker Brooks supervised the Wellman line in Season 1." },
+          { q: "Which future Oscar winner played Booker Brooks at Wellman Plastics?", o: ["George Clooney", "Brad Pitt", "Matt Damon", "John Cusack"], a: 0, f: "George Clooney starred in 11 episodes of Roseanne before ER." },
+          { q: "What department store employed Roseanne at its coffee shop (Seasons 3–4)?", o: ["Rodbell's", "Sears", "Lanford Mall", "Woolworth's"], a: 0, f: "Roseanne worked the lunch counter at Rodbell's Department Store." },
+          { q: "Who played Roseanne's sarcastic boss Leon Carp at Rodbell's?", o: ["Martin Mull", "Fred Willard", "Tom Arnold", "John Goodman"], a: 0, f: "Martin Mull made Leon Carp one of TV's funniest sitcom bosses." },
+          { q: "What fast-food spot did Roseanne briefly work at in Season 2?", o: ["Chicken Divine", "Burger Barn", "Cluckin' Good", "Lanford Fried Chicken"], a: 0, f: "Roseanne hated the humiliating chicken-suit job at Chicken Divine." },
+          { q: "What was Jackie's career before becoming a trucker and business owner?", o: ["Police officer", "Nurse", "Teacher", "Librarian"], a: 0, f: "Jackie joined the Lanford police force in Season 2." },
+          { q: "How did Crystal Anderson become related to Dan?", o: ["She married Dan's father, Ed", "She married Dan's brother", "She was Dan's cousin", "She adopted D.J."], a: 0, f: "Much to Dan's initial shock, Crystal became his stepmom!" },
+          { q: "What is the name of Dan's father, played by Ned Beatty?", o: ["Ed Conner", "Al Harris", "Bob Conner", "Frank Conner"], a: 0, f: "Ed Conner was a traveling salesman who frequently frustrated Dan." },
+          { q: "What is the name of Roseanne and Jackie's father?", o: ["Al Harris", "Ed Harris", "George Harris", "Jim Harris"], a: 0, f: "Al Harris was played by John Randolph." },
+          { q: "What was the name of the motorcycle shop Dan opened in Season 4?", o: ["Lanford Custom Cycle", "Conner Bikes", "Midwest Motors", "Illinois Iron"], a: 0, f: "Dan poured his heart and savings into Lanford Custom Cycle." },
+          { q: "Which actress played the second Becky Conner starting in Season 6?", o: ["Sarah Chalke", "Lecy Goranson", "Alicia Goranson", "Sara Gilbert"], a: 0, f: "Sarah Chalke later starred as Dr. Elliot Reid on Scrubs." },
+          { q: "What was the signature menu item at The Lunch Box?", o: ["Loose meat sandwiches", "Deep dish pizza", "Chili dogs", "Meatloaf subs"], a: 0, f: "Inspired by the Maid-Rite sandwich, loose meat was their specialty." },
+          { q: "Who played Arnie Thomas, Nancy's first husband?", o: ["Tom Arnold", "Martin Mull", "Fred Willard", "George Clooney"], a: 0, f: "Tom Arnold was also a writer and executive producer on the show." },
+          { q: "Who is Dan's poker buddy played by James Pickens Jr.?", o: ["Chuck Mitchell", "Arnie Thomas", "Booker Brooks", "Leon Carp"], a: 0, f: "James Pickens Jr. later starred as Dr. Richard Webber on Grey's Anatomy." },
+          { q: "What is the name of Chuck Mitchell's outspoken wife?", o: ["Anne-Marie Mitchell", "Bonnie Watkins", "Crystal Anderson", "Nancy Bartlett"], a: 0, f: "Anne-Marie was played by Adilah Barnes." },
+          { q: "Where did Roseanne work sweeping hair and shampooing in Season 2?", o: ["Art's Beauty Shop", "Lanford Cuts", "Curl Up & Dye", "Beverly's Salon"], a: 0, f: "Roseanne worked under Marsha at Art's Beauty Shop." },
+          { q: "What sport did Darlene excel at when she was younger?", o: ["Basketball", "Soccer", "Tennis", "Track"], a: 0, f: "Darlene was a fierce tomboy and star on the basketball court." },
+          { q: "What iconic shirt did Roseanne wear across multiple seasons?", o: ["The Chicken Shirt", "The Eagle Tee", "The Flamingo Shirt", "The Duck Sweater"], a: 0, f: "The yellow-and-white chicken T-shirt is a fan-favorite prop." },
+          { q: "Which holiday episode became a beloved annual Roseanne tradition?", o: ["Halloween", "St. Patrick's Day", "Easter", "Fourth of July"], a: 0, f: "Roseanne's Halloween episodes are legendary in sitcom history." }
+        ]
+      },
+      {
+        id: 3, name: 'The Lobo Lounge', subtitle: 'Medium • Questions 41–60', icon: '🍺', badgeId: 'lobo_league', align: 'left',
+        questions: [
+          { q: "Who played Nancy Bartlett, Roseanne's friend and Lunch Box partner?", o: ["Sandra Bernhard", "Laurie Metcalf", "Natalie West", "Bonnie Sheridan"], a: 0, f: "Nancy was one of the first openly bisexual recurring characters on network TV." },
+          { q: "What is the name of Leon Carp's longtime partner and husband?", o: ["Scott (Fred Willard)", "Roger", "Gary", "Carl"], a: 0, f: "Leon and Scott's Season 8 wedding was a landmark TV moment." },
+          { q: "Who was the waitress/singer at Rodbell's coffee shop?", o: ["Bonnie Watkins", "Crystal Anderson", "Anne-Marie", "Nancy Bartlett"], a: 0, f: "Played by Bonnie Sheridan, Bonnie had a soulful singing voice." },
+          { q: "What is the name of Jackie's son, born in Season 6?", o: ["Andy Harris", "Jerry Garcia Conner", "Billy Harris", "Tommy Harris"], a: 0, f: "Andy was born in the memorable Season 6 episode 'Labor Day'." },
+          { q: "Who is the father of Jackie's baby, Andy?", o: ["Fred (Michael O'Keefe)", "Fisher", "Booker Brooks", "Gary"], a: 0, f: "Fred was Dan's coworker at the city garage." },
+          { q: "What is the name of Roseanne and Dan's fourth child, born in Season 8?", o: ["Jerry Garcia Conner", "Harris Conner-Healy", "David Jacob", "Sammy Conner"], a: 0, f: "Born on Halloween, Jerry was named after the Grateful Dead frontman." },
+          { q: "What is the name of Darlene and David's daughter, born in Season 9?", o: ["Harris Conner-Healy", "Becky Jr.", "Lily Healy", "Grace Conner"], a: 0, f: "Harris was named after Roseanne's maiden name." },
+          { q: "Who played Roseanne and Jackie's grandmother, Nana Mary?", o: ["Shelley Winters", "Estelle Parsons", "Cloris Leachman", "Betty White"], a: 0, f: "Two-time Oscar winner Shelley Winters brought hilarious energy to Nana Mary." },
+          { q: "Who was Jackie's abusive boyfriend in Season 5 whom Dan confronted?", o: ["Fisher", "Fred", "Booker", "Gary"], a: 0, f: "'Crime and Punishment' is remembered for Dan's fierce loyalty." },
+          { q: "What happened after Dan learned Fisher hit Jackie?", o: ["He went to beat him up and got arrested", "He challenged him to bowling", "He banned him from the Lobo", "He called Booker Brooks"], a: 0, f: "Dan grabbed his coat calmly and later came home in a police car." },
+          { q: "Which neighbor girl competed with Darlene for attention?", o: ["Molly Tilden", "Stacy", "Becky", "Lisa"], a: 0, f: "Molly Tilden was played by Danielle Harris." },
+          { q: "Who played the Tildens' widowed father, Ty Tilden?", o: ["Wings Hauser", "Brian Dennehy", "John Goodman", "Martin Mull"], a: 0, f: "Ty Tilden bought the house next door with his two daughters." },
+          { q: "What was David Healy's original first name in his first appearance?", o: ["Kevin", "Jason", "Eric", "Mark"], a: 0, f: "He was called 'Kevin' before producers renamed him David." },
+          { q: "What is the name of Dan's mother, played by Ann Wedgeworth?", o: ["Audrey Conner", "Beverly Harris", "Nana Mary", "Crystal Anderson"], a: 0, f: "Audrey struggled with mental health issues handled sensitively by the show." },
+          { q: "Who played Beverly Harris, Roseanne and Jackie's mother?", o: ["Estelle Parsons", "Shelley Winters", "Cloris Leachman", "Rue McClanahan"], a: 0, f: "Oscar winner Estelle Parsons made Beverly hilariously passive-aggressive." },
+          { q: "Where did Mark and Becky briefly move for Mark's mechanic job?", o: ["Minneapolis", "Chicago", "Indianapolis", "St. Louis"], a: 0, f: "Their move sparked one of the Conners' biggest family arguments." },
+          { q: "What pattern was on the iconic Conner living room couch?", o: ["Plaid / floral-tartan", "Solid navy leather", "White stripes", "Leopard print"], a: 0, f: "The warm plaid couch topped with the afghan defined the set." },
+          { q: "Which comedy legend guest-starred as Leon's husband Scott?", o: ["Fred Willard", "Bob Newhart", "Tim Conway", "Don Knotts"], a: 0, f: "Fred Willard brought his signature charm to Scott." },
+          { q: "What is the name of the bowling alley in Lanford?", o: ["Lanford Lanes", "Lobo Lanes", "Conner Strike", "Midwest Bowl"], a: 0, f: "Lanford Lanes hosted many family bowling nights." },
+          { q: "In Season 2's 'BOO!', who won the Halloween prank war?", o: ["Roseanne", "Dan", "Jackie", "D.J."], a: 0, f: "Roseanne's fake-execution prank crowned her Queen of Halloween." }
+        ]
+      },
+      {
+        id: 4, name: 'The Lunch Box', subtitle: 'Hard • Questions 61–80', icon: '🍔', badgeId: 'lunch_box', align: 'right',
+        questions: [
+          { q: "Who gave the Conners $10,000 to help open The Lunch Box?", o: ["Beverly Harris", "Ed Conner", "Leon Carp", "Nana Mary"], a: 0, f: "Beverly chipped in—and naturally expected a say in the business!" },
+          { q: "Who became a silent partner in The Lunch Box after Beverly sold her share?", o: ["Leon Carp", "Arnie Thomas", "Chuck Mitchell", "Booker Brooks"], a: 0, f: "Leon bought out Beverly's share, shocking Roseanne and Jackie." },
+          { q: "What city job did Dan take after Lanford Custom Cycle closed?", o: ["Mechanic for the City of Lanford", "Mail carrier", "Fire inspector", "Building inspector"], a: 0, f: "The city job finally gave the family steady health insurance." },
+          { q: "Which band's frontman is Jerry Garcia Conner named after?", o: ["Grateful Dead", "Led Zeppelin", "The Doors", "Pink Floyd"], a: 0, f: "Jerry Garcia passed away in August 1995 before Season 8 aired." },
+          { q: "What school did Darlene attend in Chicago to study writing?", o: ["Art Institute of Chicago", "Northwestern University", "University of Illinois", "Loyola University"], a: 0, f: "Darlene moved to Chicago while David stayed close by." },
+          { q: "In Season 9, how much did the Conners supposedly win in the lottery?", o: ["$108 million", "$50 million", "$25 million", "$12 million"], a: 0, f: "The surreal $108 million jackpot kicked off the final season." },
+          { q: "Which British sitcom duo made a cameo in Season 9?", o: ["Edina & Patsy (AbFab)", "French & Saunders", "Vicar of Dibley cast", "Mr. Bean & Teddy"], a: 0, f: "Jennifer Saunders and Joanna Lumley appeared in 'Satan, Darling'." },
+          { q: "Who originally played Becky Conner (Seasons 1–5 and 8)?", o: ["Lecy Goranson", "Sarah Chalke", "Sara Gilbert", "Natalie West"], a: 0, f: "The show hilariously joked about the 'two Beckys'." },
+          { q: "What did Roseanne, Dan, and Jackie find in 'A Stash from the Past'?", o: ["A 20-year-old stash of marijuana", "$5,000 in cash", "Old love letters", "A stolen watch"], a: 0, f: "The paranoid bathroom scene is one of the show's highest-rated moments." },
+          { q: "What habit did D.J. develop in Season 6?", o: ["Staying locked in the bathroom", "Collecting hubcaps", "Sleeping on the roof", "Eating only cereal"], a: 0, f: "Dan and Roseanne quickly realized D.J. was hitting puberty." },
+          { q: "Which actress played Crystal Anderson?", o: ["Natalie West", "Bonnie Sheridan", "Adilah Barnes", "Sandra Bernhard"], a: 0, f: "Natalie West appeared in over 80 episodes as Crystal." },
+          { q: "What was Crystal's late husband's name before she married Ed Conner?", o: ["Sonny", "Gary", "Arnie", "Bob"], a: 0, f: "Sonny passed away before the series began." },
+          { q: "Which actor played the obnoxious Wellman boss, Pete?", o: ["Stephen Root", "Fred Willard", "Kevin Dunn", "John Mahoney"], a: 0, f: "Stephen Root later became famous as Milton in Office Space." },
+          { q: "Who was Becky's sweet high school boyfriend before Mark Healy?", o: ["Chip Lang", "Jimmy Meltrigger", "David Healy", "Fisher"], a: 0, f: "Roseanne liked Chip much more than Mark." },
+          { q: "Who played Mark Healy?", o: ["Glenn Quinn", "Johnny Galecki", "George Clooney", "Matthew Broderick"], a: 0, f: "Irish actor Glenn Quinn also starred as Doyle on Angel." },
+          { q: "Who played David Healy?", o: ["Johnny Galecki", "Glenn Quinn", "Neil Patrick Harris", "Seth Green"], a: 0, f: "Johnny Galecki joined in Season 4 and became a core cast member." },
+          { q: "What hit sitcom later reunited Johnny Galecki and Sara Gilbert?", o: ["The Big Bang Theory", "Star Trek: Voyager", "3rd Rock from the Sun", "Futurama"], a: 0, f: "Sara Gilbert played Leslie Winkle opposite Leonard Hofstadter." },
+          { q: "What TV era did Roseanne spoof in a black-and-white dream sequence?", o: ["1950s sitcoms", "The Twilight Zone", "Bonanza", "Dragnet"], a: 0, f: "The 1950s housewife parody was a fan favorite." },
+          { q: "Who was Darlene's early comic-book/goth boyfriend?", o: ["Jimmy Meltrigger", "Chip Lang", "Fisher", "Booker Brooks"], a: 0, f: "Jimmy Meltrigger was a brief early-teen boyfriend of Darlene's." },
+          { q: "In the 1997 finale, what major twist did Roseanne reveal?", o: ["The show was a book she wrote", "It was D.J.'s dream", "They never lived in Lanford", "Dan was a secret agent"], a: 0, f: "She revealed she changed real-life details inside her book." }
+        ]
+      },
+      {
+        id: 5, name: 'Lanford Lanes', subtitle: 'Expert • Questions 81–100', icon: '🎳', badgeId: 'lanford_champ', align: 'left',
+        questions: [
+          { q: "In the 1997 finale twist, who was Becky actually paired with in real life?", o: ["David (and Darlene was with Mark)", "Mark (and Darlene was with David)", "Neither", "Booker Brooks"], a: 0, f: "Roseanne said she swapped the couples in her book." },
+          { q: "Who created the television series Roseanne?", o: ["Matt Williams", "Chuck Lorre", "Tom Arnold", "Carsey-Werner"], a: 0, f: "Matt Williams later went on to create Home Improvement." },
+          { q: "Which company produced Roseanne alongside Wind Dancer?", o: ["Carsey-Werner", "Warner Bros. TV", "Castle Rock", "Brillstein-Grey"], a: 0, f: "Carsey-Werner also produced That '70s Show and The Cosby Show." },
+          { q: "What was the title of the very first episode (Oct 18, 1988)?", o: ["Life and Stuff", "Lanford Days", "Wellman Blues", "The Conner Way"], a: 0, f: "'Life and Stuff' was also the original working title for the series." },
+          { q: "Why did Lecy Goranson leave the show after Season 5?", o: ["To attend Vassar College", "Moved to London", "Joined another sitcom", "Retired from acting"], a: 0, f: "She balanced Vassar College with occasional returns." },
+          { q: "What was the title of the Season 3 Halloween episode?", o: ["Trick or Treat", "Boo!", "Trick Me Up, Trick Me Down", "Halloween IV"], a: 0, f: "Each Halloween episode tried to top the previous year's prank." },
+          { q: "What was the title of the Season 1 tornado episode?", o: ["Toto, We're Not in Kansas Anymore", "Illinois Twister", "Wind in Lanford", "Stormy Weather"], a: 0, f: "The family huddled in the basement during the twister." },
+          { q: "How many seasons did the original run of Roseanne last?", o: ["9 seasons", "8 seasons", "10 seasons", "7 seasons"], a: 0, f: "It ran from 1988 to 1997, mostly in the Nielsen Top 10." },
+          { q: "How many episodes were in the original 9-season run?", o: ["222 episodes", "198 episodes", "250 episodes", "180 episodes"], a: 0, f: "222 episodes aired between October 1988 and May 1997." },
+          { q: "Which Roseanne producer later created The Big Bang Theory?", o: ["Chuck Lorre", "Jerry Seinfeld", "Chris Rock", "Damon Wayans"], a: 0, f: "Chuck Lorre worked as a supervising producer on Roseanne." },
+          { q: "Who won Best Supporting Actress Emmys playing Jackie Harris?", o: ["Laurie Metcalf", "Sara Gilbert", "Estelle Parsons", "Sandra Bernhard"], a: 0, f: "Laurie Metcalf's comedic timing made Jackie iconic." },
+          { q: "How many consecutive Emmys did Laurie Metcalf win for Jackie?", o: ["3 (1992–1994)", "2", "4", "1"], a: 0, f: "She swept Best Supporting Actress three years straight." },
+          { q: "Who was the barmaid/owner at The Lobo Lounge in Season 1?", o: ["Meg", "Linda", "Carla", "Betty"], a: 0, f: "Meg served drinks behind the bar at the Lobo." },
+          { q: "Which Illinois city served as Lanford's high school sports rival?", o: ["Rockford", "Springfield", "Joliet", "Elgin"], a: 0, f: "Rockford is a real northern Illinois city." },
+          { q: "Where do Becky and Mark elope in Season 5's 'Terms of Estrangement'?", o: ["Las Vegas, Nevada", "Reno, Nevada", "Joliet, Illinois", "Springfield, Illinois"], a: 0, f: "Their Vegas elopement devastated Dan and Roseanne." },
+          { q: "Who played Gary, Jackie's serious nurse boyfriend in Season 2?", o: ["Brian Kerwin", "George Clooney", "Michael O'Keefe", "Fred Willard"], a: 0, f: "Gary wanted Jackie to quit the police force, ending their romance." },
+          { q: "Who played Fred, Jackie's husband and father of Andy?", o: ["Michael O'Keefe", "Brian Kerwin", "Martin Mull", "Stephen Root"], a: 0, f: "Oscar nominee Michael O'Keefe played Fred across three seasons." },
+          { q: "Who played the harmonica on the Season 9 Roseanne theme song?", o: ["John Popper", "Little Walter", "Charlie Musselwhite", "Muddy Waters"], a: 0, f: "Blues Traveler frontman John Popper performed the Season 9 theme." },
+          { q: "What did Dan spend extra money on in Season 1 that annoyed Roseanne?", o: ["A pickup truck / motorcycle parts", "A big-screen TV", "A boat", "A pool table"], a: 0, f: "Dan's bike-restoration dream was a running joke." },
+          { q: "What was the final spoken line of the 1997 series finale?", o: ["\"This is Roseanne.\"", "\"Goodnight, Lanford.\"", "\"See you next week.\"", "\"What a life.\""], a: 0, f: "As the camera pulled back from the couch, Roseanne closed the book." }
+        ]
+      }
+    ];
+
+    /* 4. PERSISTENCE */
+    const STORAGE_KEY = 'roseanne_trivia_fullscreen_v1';
+    let state = {
+      unlockedLevel: 1,
+      testUnlockAll: false,
+      cash: 150,
+      hearts: 5,
+      stars: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      highScores: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      badges: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+      updateHUD();
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHUD();
+    }
+    function resetProgress() {
+      state = { unlockedLevel: 1, testUnlockAll: false, cash: 150, hearts: 5, stars: { 1:0,2:0,3:0,4:0,5:0 }, highScores: { 1:0,2:0,3:0,4:0,5:0 }, badges: [] };
+      saveState();
+      renderMap();
+      renderBadges();
+      showToast('Progress Reset!');
+    }
+    function toggleTestUnlock() {
+      sfxClick();
+      state.testUnlockAll = !state.testUnlockAll;
+      saveState();
+      renderMap();
+      showToast(state.testUnlockAll ? 'Test Mode: All Levels Unlocked!' : 'Test Mode Off');
+    }
+    function updateHUD() {
+      const h = '❤️'.repeat(Math.max(0, state.hearts)) + '🤍'.repeat(Math.max(0, 5 - state.hearts));
+      document.getElementById('hud-cash').textContent = '$' + state.cash;
+      document.getElementById('map-cash').textContent = '$' + state.cash;
+      document.getElementById('hud-hearts').textContent = h;
+      document.getElementById('game-hearts').textContent = h;
+      const totalStars = Object.values(state.stars).reduce((a, b) => a + b, 0);
+      document.getElementById('map-total-stars').textContent = `${totalStars} / 15`;
+      document.getElementById('map-progress-fill').style.width = `${(totalStars / 15) * 100}%`;
+    }
+
+    /* 5. NAVIGATION */
+    function showScreen(id) {
+      sfxClick();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'screen-map') renderMap();
+      if (id === 'screen-badges') renderBadges();
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function closeModal(id) {
+      sfxClick();
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* 6. MAP & BADGES */
+    function renderMap() {
+      const container = document.getElementById('map-nodes');
+      container.innerHTML = '';
+      document.getElementById('btn-test-unlock').textContent = state.testUnlockAll ? '🔒 Lock Test' : '🔓 Unlock All';
+
+      LEVELS.forEach(lvl => {
+        const unlocked = state.testUnlockAll || lvl.id <= state.unlockedLevel;
+        const stars = state.stars[lvl.id] || 0;
+        const best = state.highScores[lvl.id] || 0;
+        const btn = document.createElement('button');
+        btn.className = `map-node ${lvl.align} ${unlocked ? '' : 'locked'}`;
+        btn.onclick = () => unlocked ? startLevel(lvl.id) : showToast(`Pass Level ${lvl.id - 1} or tap Unlock All!`);
+        btn.innerHTML = `
+          <div class="map-node-top">
+            <div class="map-node-icon">${unlocked ? lvl.icon : '🔒'}</div>
+            <div>
+              <div style="font-size:10px;font-weight:900;color:var(--conner-red);text-transform:uppercase;">Level ${lvl.id}</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">${lvl.name}</div>
+              <div style="font-size:11px;font-weight:700;color:#6D4C41;">${lvl.subtitle}</div>
+            </div>
+          </div>
+          <div class="map-node-foot">
+            <span>${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>
+            <span style="color:var(--wellman-teal);">${best > 0 ? `Best: ${best}/20` : '20 Questions'}</span>
+          </div>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderBadges() {
+      const grid = document.getElementById('badges-grid');
+      grid.innerHTML = '';
+      BADGES.forEach(b => {
+        const unlocked = state.badges.includes(b.id);
+        const div = document.createElement('div');
+        div.className = `badge-card ${unlocked ? '' : 'locked'}`;
+        div.innerHTML = `
+          <div style="font-size:36px;margin-bottom:6px;">${unlocked ? b.icon : '🔒'}</div>
+          <div style="font-size:13px;font-weight:900;color:var(--ink);">${b.name}</div>
+          <div style="font-size:11px;font-weight:700;color:#6D4C41;margin-top:3px;">${b.desc}</div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    /* 7. GAMEPLAY ENGINE */
+    let currentLevel = null, questions = [], qIndex = 0, score = 0, answered = false, timerInt = null, timeLeft = 20;
+    let llUsed = { dan: false, jackie: false, fifty: false, pass: false };
+
+    function shuffleQuestion(q) {
+      const opts = q.o.map((txt, idx) => ({ txt, ok: idx === q.a }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      return { q: q.q, f: q.f, o: opts.map(x => x.txt), a: opts.findIndex(x => x.ok) };
+    }
+
+    function playCurrentLevel() { startLevel(Math.min(state.unlockedLevel, LEVELS.length)); }
+    function startDailyChallenge() {
+      const lvl = LEVELS[new Date().getDate() % LEVELS.length];
+      startLevel(lvl.id);
+      showToast(`Daily Quiz: ${lvl.name}!`);
+    }
+    function startLevel(id) {
+      sfxClick();
+      currentLevel = LEVELS.find(l => l.id === id) || LEVELS[0];
+      questions = currentLevel.questions.map(shuffleQuestion);
+      qIndex = 0; score = 0; state.hearts = 5;
+      llUsed = { dan: false, jackie: false, fifty: false, pass: false };
+      updateLLButtons();
+      updateHUD();
+      document.getElementById('game-level-title').textContent = currentLevel.name.toUpperCase();
+      showScreen('screen-game');
+      renderQuestion();
+    }
+    function replayLevel() { if (currentLevel) startLevel(currentLevel.id); }
+    function goNextLevel() {
+      if (currentLevel && currentLevel.id < LEVELS.length) startLevel(currentLevel.id + 1);
+      else showScreen('screen-map');
+    }
+    function exitToMap() { clearInterval(timerInt); showScreen('screen-map'); }
+
+    function renderQuestion() {
+      answered = false;
+      const q = questions[qIndex];
+      document.getElementById('game-q-counter').textContent = `Question ${qIndex + 1} / ${questions.length}`;
+      document.getElementById('game-progress-bar').style.width = `${((qIndex + 1) / questions.length) * 100}%`;
+      document.getElementById('question-text').textContent = q.q;
+      document.getElementById('feedback-box').classList.remove('show');
+
+      const list = document.getElementById('options-container');
+      list.innerHTML = '';
+      ['A', 'B', 'C', 'D'].forEach((L, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-badge">${L}</span><span>${q.o[idx]}</span>`;
+        btn.onclick = () => selectAnswer(idx);
+        list.appendChild(btn);
+      });
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerInt);
+      timeLeft = 20;
+      updateTimer();
+      timerInt = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        if (timeLeft <= 0) {
+          clearInterval(timerInt);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+    function updateTimer() {
+      document.getElementById('timer-text').textContent = Math.max(0, timeLeft);
+      const ring = document.getElementById('timer-ring');
+      ring.style.background = `conic-gradient(${timeLeft <= 5 ? '#E63946' : '#E29413'} ${(timeLeft / 20) * 360}deg, rgba(255,255,255,0.2) 0deg)`;
+      ring.classList.toggle('timer-urgent', timeLeft <= 5);
+    }
+    function handleTimeout() {
+      if (answered) return;
+      answered = true;
+      sfxWrong();
+      const q = questions[qIndex];
+      const btns = document.querySelectorAll('.option-btn');
+      btns.forEach(b => b.disabled = true);
+      btns[q.a].classList.add('correct');
+      state.hearts = Math.max(0, state.hearts - 1);
+      updateHUD();
+      showFeedback(false, "Time's Up!", q.f);
+    }
+    function selectAnswer(idx) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerInt);
+      document.getElementById('timer-ring').classList.remove('timer-urgent');
+      const q = questions[qIndex];
+      const btns = document.querySelectorAll('.option-btn');
+      btns.forEach(b => b.disabled = true);
+      if (idx === q.a) {
+        score++;
+        btns[idx].classList.add('correct');
+        sfxCorrect();
+        showFeedback(true, 'Correct! +$10', q.f);
+      } else {
+        btns[idx].classList.add('wrong');
+        btns[q.a].classList.add('correct');
+        state.hearts = Math.max(0, state.hearts - 1);
+        updateHUD();
+        sfxWrong();
+        showFeedback(false, 'Not Quite!', q.f);
+      }
+    }
+    function showFeedback(ok, title, fact) {
+      const t = document.getElementById('feedback-title');
+      t.textContent = title;
+      t.style.color = ok ? 'var(--wellman-teal)' : 'var(--conner-red)';
+      document.getElementById('feedback-fact').textContent = fact;
+      document.getElementById('feedback-box').classList.add('show');
+    }
+    function nextQuestion() {
+      sfxClick();
+      if (qIndex + 1 < questions.length) { qIndex++; renderQuestion(); }
+      else finishLevel();
+    }
+
+    /* 8. LIFELINES */
+    function updateLLButtons() {
+      ['dan', 'jackie', 'fifty', 'pass'].forEach(k => document.getElementById('ll-' + k).disabled = llUsed[k]);
+    }
+    function useLifeline(type) {
+      if (answered || llUsed[type]) return;
+      sfxClick();
+      const q = questions[qIndex];
+      const L = ['A', 'B', 'C', 'D'];
+      llUsed[type] = true;
+      updateLLButtons();
+
+      if (type === 'fifty') {
+        const wrongs = [0, 1, 2, 3].filter(i => i !== q.a).sort(() => Math.random() - 0.5).slice(0, 2);
+        const btns = document.querySelectorAll('.option-btn');
+        wrongs.forEach(i => btns[i].classList.add('eliminated'));
+        showToast('🐔 50/50 Chicken Tee! Two wrong answers removed.');
+      } else if (type === 'jackie') {
+        const other = [0, 1, 2, 3].filter(i => i !== q.a).sort(() => Math.random() - 0.5)[0];
+        const btns = document.querySelectorAll('.option-btn');
+        btns[q.a].classList.add('hunch');
+        btns[other].classList.add('hunch');
+        showToast(`👩 Jackie's Hunch: Highlighted ${L[q.a]} and ${L[other]}!`);
+      } else if (type === 'pass') {
+        clearInterval(timerInt);
+        score++;
+        showToast('⏭️ Passed! Point awarded without losing a life.');
+        nextQuestion();
+      } else if (type === 'dan') {
+        document.getElementById('ll-modal-icon').textContent = '🧔';
+        document.getElementById('ll-modal-title').textContent = 'Ask Dan';
+        document.getElementById('ll-modal-body').innerHTML =
+          `<div style="background:var(--kitchen-cream);border:1.5px solid #C8B29C;border-radius:12px;padding:12px;font-style:italic;">
+            "I'm just a drywall guy, but I'd bet my tool belt on <strong style="color:var(--wellman-teal);">${L[q.a]}. ${q.o[q.a]}</strong>!"
+          </div>`;
+        document.getElementById('modal-lifeline').classList.add('open');
+      }
+    }
+
+    /* 9. FINISH LEVEL */
+    function finishLevel() {
+      clearInterval(timerInt);
+      sfxWin();
+      const earned = score * 10;
+      const stars = score >= 18 ? 3 : score >= 14 ? 2 : score >= 10 ? 1 : 0;
+      state.cash += earned;
+      if (score > (state.highScores[currentLevel.id] || 0)) state.highScores[currentLevel.id] = score;
+      if (stars > (state.stars[currentLevel.id] || 0)) state.stars[currentLevel.id] = stars;
+      if (stars >= 1 && state.unlockedLevel < currentLevel.id + 1 && currentLevel.id < LEVELS.length) {
+        state.unlockedLevel = currentLevel.id + 1;
+      }
+      let newBadge = null;
+      if (stars >= 1 && !state.badges.includes(currentLevel.badgeId)) {
+        state.badges.push(currentLevel.badgeId);
+        newBadge = BADGES.find(b => b.id === currentLevel.badgeId);
+      }
+      if (score >= 18 && !state.badges.includes('conner_mechanic')) {
+        state.badges.push('conner_mechanic');
+        if (!newBadge) newBadge = BADGES.find(b => b.id === 'conner_mechanic');
+      }
+      saveState();
+
+      document.getElementById('res-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+      document.getElementById('res-heading').textContent = stars >= 1 ? 'Level Complete!' : 'Keep Practicing!';
+      document.getElementById('res-level-name').textContent = currentLevel.name;
+      document.getElementById('res-score').textContent = `${score} / 20`;
+      document.getElementById('res-cash').textContent = `+$${earned}`;
+      const bBox = document.getElementById('res-badge-box');
+      if (newBadge) {
+        bBox.style.display = 'flex';
+        document.getElementById('res-badge-icon').textContent = newBadge.icon;
+        document.getElementById('res-badge-name').textContent = newBadge.name;
+      } else {
+        bBox.style.display = 'none';
+      }
+      document.getElementById('btn-next-level').style.display =
+        (currentLevel.id < LEVELS.length && (stars >= 1 || state.testUnlockAll)) ? 'block' : 'none';
+      showScreen('screen-results');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderMap();
+      renderBadges();
+    });
+  </script>
+</body>
+</html>
+```
