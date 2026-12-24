@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +6,9 @@
 <title>Roseanne: The Mobile Trivia Game</title>
 <style>
   :root {
-    --amber: #E28413;
-    --amber-dark: #B66308;
+    --amber: #EE8B1C;
+    --amber-top: #F9B84A;
+    --amber-dark: #B86209;
     --red: #A8201A;
     --red-dark: #7A140F;
     --neon: #E63946;
@@ -16,12 +16,13 @@
     --denim-dark: #1B3255;
     --teal: #1D4E3D;
     --teal-dark: #123328;
-    --cream: #F5EBE0;
-    --cream-light: #FCF7F1;
+    --cream: #F5E8C8;
+    --cream-light: #FCF4DF;
+    --cream-shadow: #C7AD7B;
     --brown: #3B2314;
     --brown-soft: #6C4730;
     --gold: #F4C430;
-    --menu-yellow: #E2C66D;
+    --menu-yellow: #DFC06B;
   }
 
   * {
@@ -50,10 +51,11 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 24%, rgba(255, 249, 224, 0.45), transparent 62%),
-      radial-gradient(circle at 82% 88%, rgba(182, 99, 8, 0.16), transparent 55%),
-      var(--menu-yellow);
+    background-color: var(--menu-yellow);
+    background-image: url('https://syeuk2002.github.io/Roseanne-Trivia/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
@@ -65,45 +67,57 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 14px;
+    padding: 14px 16px 8px;
     gap: 8px;
     flex-shrink: 0;
     position: relative;
     z-index: 20;
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
   }
   .hud-pill {
-    background: var(--cream-light);
-    border: 2.5px solid var(--brown);
+    background: linear-gradient(180deg, #FFF7E4 0%, #EFE0BE 100%);
+    border: 1.5px solid #D3BC8C;
     border-radius: 999px;
-    padding: 5px 12px;
+    padding: 6px 14px;
     display: flex;
     align-items: center;
     gap: 6px;
-    font-weight: 800;
-    font-size: 14px;
-    box-shadow: 0 3px 0 rgba(59,35,20,0.22);
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--brown);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.9),
+      inset 0 -2px 2px rgba(138, 102, 46, 0.2),
+      0 4px 8px rgba(84, 52, 16, 0.24),
+      0 2px 0 rgba(122, 92, 42, 0.35);
   }
   .icon-btn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    border: 2.5px solid var(--brown);
-    background: var(--cream-light);
-    color: var(--brown);
-    font-size: 18px;
+    border: 1.5px solid #D3BC8C;
+    background: linear-gradient(180deg, #FFF7E4 0%, #EFE0BE 100%);
+    color: #7A542E;
+    font-size: 19px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     pointer-events: auto;
     touch-action: manipulation;
-    box-shadow: 0 3px 0 rgba(59,35,20,0.25);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.9),
+      inset 0 -2px 2px rgba(138, 102, 46, 0.2),
+      0 4px 8px rgba(84, 52, 16, 0.24),
+      0 2px 0 rgba(122, 92, 42, 0.35);
     transition: transform 0.1s;
     flex-shrink: 0;
   }
   .icon-btn:active {
     transform: translateY(2px);
-    box-shadow: 0 1px 0 rgba(59,35,20,0.25);
+    box-shadow: 0 2px 4px rgba(84, 52, 16, 0.22);
   }
   .icon-btn.muted {
     opacity: 0.55;
@@ -119,7 +133,7 @@
     flex-direction: column;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding: 6px 16px 20px;
+    padding: 6px 18px 22px;
     position: relative;
     z-index: 2;
   }
@@ -154,7 +168,7 @@
     align-items: center;
     justify-content: center;
     flex: 1 0 auto;
-    gap: 10px;
+    gap: 12px;
     text-align: center;
     width: 100%;
   }
@@ -165,77 +179,64 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 72px;
-    max-width: 92%;
+    min-height: 76px;
+    max-width: 96%;
+    margin-top: 6px;
     animation: floatLogo 3.6s ease-in-out infinite;
   }
   .main-logo {
-    max-height: 88px;
+    max-height: 92px;
     max-width: 100%;
     width: auto;
     height: auto;
     object-fit: contain;
     display: block;
-    filter: drop-shadow(0 5px 8px rgba(59,35,20,0.22));
+    filter: drop-shadow(0 5px 6px rgba(59, 35, 20, 0.34));
   }
   @keyframes floatLogo {
-    0%, 100% { transform: translateY(0) rotate(-0.6deg); }
-    50% { transform: translateY(-5px) rotate(0.6deg); }
+    0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+    50% { transform: translateY(-4px) rotate(0.5deg); }
   }
   .banner-tag {
-    background: var(--cream-light);
+    background: linear-gradient(180deg, #FFF9EB 0%, #F4E6C5 100%);
     color: var(--brown);
     font-weight: 900;
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 0.9px;
     text-transform: uppercase;
-    padding: 5px 16px;
+    padding: 6px 20px;
     border-radius: 999px;
-    border: 2px solid var(--brown);
-    box-shadow: 0 3px 0 rgba(59,35,20,0.18);
+    border: 1px solid #DEC899;
+    transform: rotate(-1.6deg);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.9),
+      0 4px 8px rgba(84, 52, 16, 0.16);
+    margin-bottom: 4px;
   }
 
-  /* Couch & Cast Stage */
+  /* Couch & Cast Stage Spacer */
   .couch-stage {
     position: relative;
     width: 100%;
     max-width: 356px;
-    height: 162px;
-    margin: 2px 0 4px;
+    height: 180px;
+    margin: 4px 0 10px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    overflow: visible;
+    background: transparent;
     pointer-events: none;
     z-index: 2;
-  }
-  .couch-wrap {
-    position: relative;
-    width: 280px;
-    height: 114px;
-    pointer-events: none;
-    z-index: 2;
-  }
-  #cast-stage {
-    position: absolute;
-    left: 50%;
-    bottom: 2px;
-    transform: translateX(-50%);
-    width: 356px;
-    height: 158px;
-    pointer-events: none;
-    z-index: 4;
   }
 
-  /* Buttons */
+  /* Glossy Beveled Menu Buttons */
   .btn {
     position: relative;
     z-index: 6;
     pointer-events: auto;
     touch-action: manipulation;
     width: 100%;
-    border: 3px solid var(--brown);
-    border-radius: 14px;
+    border-radius: 16px;
     font-family: inherit;
     font-weight: 900;
     cursor: pointer;
@@ -247,17 +248,34 @@
   }
   .btn:active {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--brown) !important;
   }
   .btn-play {
-    background: linear-gradient(180deg, #F6B23D 0%, var(--amber) 100%);
-    color: var(--brown);
-    font-size: 22px;
+    background: linear-gradient(180deg, #FBB94C 0%, #EC8918 55%, #D9720D 100%);
+    color: #FFFFFF;
+    text-shadow: 0 2px 2px rgba(120, 56, 6, 0.45);
+    border: 2px solid #C8690D;
+    font-size: 25px;
     padding: 15px 20px;
     letter-spacing: 1px;
-    box-shadow: 0 5px 0 var(--brown);
+    box-shadow:
+      inset 0 3px 0 rgba(255, 240, 200, 0.65),
+      inset 0 -3px 4px rgba(145, 68, 4, 0.35),
+      0 6px 0 #B35808,
+      0 10px 16px rgba(84, 52, 16, 0.28);
     opacity: 1 !important;
     visibility: visible !important;
+  }
+  .btn-play:active {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 240, 200, 0.55),
+      0 2px 0 #B35808,
+      0 4px 8px rgba(84, 52, 16, 0.24) !important;
+  }
+  .btn-play .play-tri {
+    display: inline-block;
+    font-size: 18px;
+    margin-left: 2px;
+    transform: translateY(-1px);
   }
   .menu-grid {
     display: grid;
@@ -268,11 +286,23 @@
     z-index: 6;
   }
   .btn-secondary {
-    background: var(--cream-light);
+    background: linear-gradient(180deg, #FFF8E6 0%, #F1DFB9 100%);
     color: var(--brown);
+    border: 1.5px solid #D3BC8C;
     font-size: 14px;
-    padding: 12px 10px;
-    box-shadow: 0 4px 0 var(--brown);
+    letter-spacing: 0.3px;
+    padding: 14px 10px;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -2px 3px rgba(138, 102, 46, 0.18),
+      0 4px 0 #C4AA78,
+      0 7px 12px rgba(84, 52, 16, 0.2);
+  }
+  .btn-secondary:active {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 1px 0 #C4AA78,
+      0 3px 6px rgba(84, 52, 16, 0.18) !important;
   }
 
   /* Section Headers */
@@ -564,32 +594,16 @@
               <stop offset="100%" stop-color="#7A140F"/>
             </linearGradient>
           </defs>
-          <text x="280" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="82" letter-spacing="3" fill="url(#roseGrad)" stroke="#1a0d08" stroke-width="10" paint-order="stroke fill">ROSEANNE</text>
-          <text x="280" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="82" letter-spacing="3" fill="none" stroke="#FCF7F1" stroke-width="2" opacity="0.75">ROSEANNE</text>
+          <text x="280" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="82" letter-spacing="3" fill="url(#roseGrad)" stroke="#3B1A10" stroke-width="14" paint-order="stroke fill">ROSEANNE</text>
+          <text x="280" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="82" letter-spacing="3" fill="url(#roseGrad)" stroke="#FFF6E5" stroke-width="6" paint-order="stroke fill">ROSEANNE</text>
         </svg>
       </div>
 
       <div class="banner-tag">The Mobile Trivia Game</div>
 
-      <div class="couch-stage" aria-hidden="true">
-        <div class="couch-wrap">
-          <!-- Clean Red Plaid Sofa SVG (zero dots/afghan overlays) -->
-          <svg viewBox="0 0 260 120" width="280" height="114" style="width:100%;height:100%;display:block;overflow:visible;">
-            <rect x="26" y="88" width="14" height="16" rx="3" fill="#3B2314"/>
-            <rect x="220" y="88" width="14" height="16" rx="3" fill="#3B2314"/>
-            <rect x="24" y="14" width="212" height="52" rx="12" fill="#A8201A" stroke="#3B2314" stroke-width="4"/>
-            <rect x="18" y="54" width="224" height="38" rx="9" fill="#C42B22" stroke="#3B2314" stroke-width="4"/>
-            <line x1="68" y1="16" x2="68" y2="90" stroke="#7A140F" stroke-width="5" opacity="0.65"/>
-            <line x1="192" y1="16" x2="192" y2="90" stroke="#7A140F" stroke-width="5" opacity="0.65"/>
-            <line x1="20" y1="72" x2="240" y2="72" stroke="#E28413" stroke-width="3" opacity="0.45"/>
-            <rect x="4" y="36" width="28" height="56" rx="12" fill="#8F1B15" stroke="#3B2314" stroke-width="4"/>
-            <rect x="228" y="36" width="28" height="56" rx="12" fill="#8F1B15" stroke="#3B2314" stroke-width="4"/>
-          </svg>
-        </div>
-        <canvas id="cast-stage"></canvas>
-      </div>
+      <div class="couch-stage" aria-hidden="true"></div>
 
-      <button class="btn btn-play" id="btn-quick-play" type="button">PLAY QUIZ!</button>
+      <button class="btn btn-play" id="btn-quick-play" type="button">PLAY QUIZ <span class="play-tri">▶</span></button>
 
       <div class="menu-grid">
         <button class="btn btn-secondary" id="btn-open-map" type="button">🗺️ LANFORD MAP</button>
@@ -666,7 +680,6 @@
 </div>
 
 <script>
-// ==================== STATE & STORAGE ====================
 const DEFAULT_STATE = {
   cash: 150,
   hearts: 5,
@@ -700,9 +713,7 @@ function unlockBadge(id) {
   }
 }
 
-// ==================== SFX-ONLY AUDIO ENGINE ====================
 let audioCtx = null;
-
 function updateAudioChip() {
   const mb = document.getElementById("btn-music");
   if (!mb) return;
@@ -710,7 +721,6 @@ function updateAudioChip() {
   mb.classList.toggle("muted", state.muted);
   mb.title = state.muted ? "Unmute SFX" : "Mute SFX";
 }
-
 function unlockAudio() {
   try {
     if (!audioCtx) {
@@ -723,7 +733,6 @@ function unlockAudio() {
   } catch (_) {}
   updateAudioChip();
 }
-
 function playTone(freq, dur, type = "triangle", vol = 0.08, delay = 0) {
   if (state.muted || !audioCtx || audioCtx.state !== "running") return;
   const now = audioCtx.currentTime + delay;
@@ -739,44 +748,6 @@ function playTone(freq, dur, type = "triangle", vol = 0.08, delay = 0) {
   osc.start(now);
   osc.stop(now + dur + 0.02);
 }
-
-function sfxCouchJump(characterIndex = 0) {
-  if (state.muted || !audioCtx || audioCtx.state !== "running") return;
-  const now = audioCtx.currentTime;
-  const pitchScale = 1 - Math.min(characterIndex, 4) * 0.04;
-
-  const hopOsc = audioCtx.createOscillator();
-  const hopGain = audioCtx.createGain();
-  hopOsc.type = "sine";
-  hopOsc.frequency.setValueAtTime(195 * pitchScale, now);
-  hopOsc.frequency.exponentialRampToValueAtTime(390 * pitchScale, now + 0.11);
-  hopGain.gain.setValueAtTime(0.0001, now);
-  hopGain.gain.linearRampToValueAtTime(0.06, now + 0.02);
-  hopGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
-  hopOsc.connect(hopGain);
-  hopGain.connect(audioCtx.destination);
-  hopOsc.start(now);
-  hopOsc.stop(now + 0.14);
-
-  const thudTime = now + 0.2;
-  const thudOsc = audioCtx.createOscillator();
-  const thudFilter = audioCtx.createBiquadFilter();
-  const thudGain = audioCtx.createGain();
-  thudOsc.type = "triangle";
-  thudOsc.frequency.setValueAtTime(125 * pitchScale, thudTime);
-  thudOsc.frequency.exponentialRampToValueAtTime(52, thudTime + 0.14);
-  thudFilter.type = "lowpass";
-  thudFilter.frequency.setValueAtTime(320, thudTime);
-  thudGain.gain.setValueAtTime(0.0001, thudTime);
-  thudGain.gain.linearRampToValueAtTime(0.11, thudTime + 0.015);
-  thudGain.gain.exponentialRampToValueAtTime(0.0001, thudTime + 0.16);
-  thudOsc.connect(thudFilter);
-  thudFilter.connect(thudGain);
-  thudGain.connect(audioCtx.destination);
-  thudOsc.start(thudTime);
-  thudOsc.stop(thudTime + 0.18);
-}
-
 function sfxCorrect() {
   playTone(523.25, 0.12, "triangle", 0.1);
   playTone(659.25, 0.14, "triangle", 0.1, 0.08);
@@ -787,7 +758,6 @@ function sfxWrong() {
   playTone(165, 0.28, "sawtooth", 0.07, 0.12);
 }
 
-// ==================== MENU CONFETTI ====================
 (function initConfetti() {
   const canvas = document.getElementById("confetti-canvas");
   if (!canvas) return;
@@ -796,7 +766,6 @@ function sfxWrong() {
   let pieces = [];
   let rafId = null;
   let running = false;
-
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = window.innerWidth || 360;
@@ -805,7 +774,6 @@ function sfxWrong() {
     canvas.height = Math.max(1, Math.floor(h * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-
   function createPiece(randomY = true) {
     const w = window.innerWidth || 360;
     const h = window.innerHeight || 640;
@@ -824,13 +792,11 @@ function sfxWrong() {
       alpha: 0.55 + Math.random() * 0.35
     };
   }
-
   function seed() {
     resize();
     const count = Math.min(44, Math.max(22, Math.floor((window.innerWidth || 360) / 11)));
     pieces = Array.from({ length: count }, () => createPiece(true));
   }
-
   function tick() {
     if (!running) return;
     const w = window.innerWidth || 360;
@@ -853,7 +819,6 @@ function sfxWrong() {
     }
     rafId = requestAnimationFrame(tick);
   }
-
   function setConfettiActive(active) {
     if (active) {
       if (pieces.length === 0) seed();
@@ -864,311 +829,11 @@ function sfxWrong() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
   }
-
   window.addEventListener("resize", resize);
   window.setConfettiActive = setConfettiActive;
   setConfettiActive(true);
 })();
 
-// ==================== PROCEDURAL SPRITE SHEET & SOFA CAST ANIMATION ====================
-(function initCastSprites() {
-  const FW = 56, FH = 64, COLS = 7;
-  const LOGICAL_W = 356, LOGICAL_H = 158;
-
-  // Lowered seatY so all 5 cast members sit firmly down into the red plaid sofa seat cushions
-  const CAST = [
-    { id: "dan",      name: "Dan",      skin: "#F2C9A5", hair: "#5C3A21", shirt: "#A8201A", pants: "#2B4C7E", beard: true,  glasses: false, build: 1.16, w: 54, h: 62, startX: -58, targetX: 62,  floorY: 94, sitY: 46, jumpDist: 28 },
-    { id: "roseanne", name: "Roseanne", skin: "#F4CEB0", hair: "#5E2C1B", shirt: "#E63946", pants: "#3A608F", beard: false, glasses: true,  build: 1.10, w: 50, h: 60, startX: 414, targetX: 114, floorY: 96, sitY: 48, jumpDist: 28 },
-    { id: "becky",    name: "Becky",    skin: "#F5D3B8", hair: "#D99B38", shirt: "#F2B5D4", pants: "#3E6B9E", beard: false, glasses: false, build: 0.96, w: 46, h: 56, startX: -58, targetX: 162, floorY: 100, sitY: 52, jumpDist: 26 },
-    { id: "darlene",  name: "Darlene",  skin: "#F2CCB0", hair: "#261710", shirt: "#264653", pants: "#2B4C7E", beard: false, glasses: false, build: 0.95, w: 46, h: 55, startX: 414, targetX: 206, floorY: 101, sitY: 53, jumpDist: 26 },
-    { id: "dj",       name: "DJ",       skin: "#F4CEB0", hair: "#6D4424", shirt: "#E28413", pants: "#2B4C7E", shorts: true, beard: false, glasses: false, build: 0.90, w: 42, h: 50, startX: 414, targetX: 248, floorY: 105, sitY: 58, jumpDist: 26 }
-  ];
-
-  const sheet = document.createElement("canvas");
-  sheet.width = FW * COLS;
-  sheet.height = FH * CAST.length;
-  const sctx = sheet.getContext("2d");
-
-  function drawSideWalkFrame(ctx, c, step) {
-    const stride = [10, 3, -10, -3][step];
-    const liftL = step === 0 ? -4 : (step === 1 ? -1 : 0);
-    const liftR = step === 2 ? -4 : (step === 3 ? -1 : 0);
-    const bob = (step % 2 === 0) ? -2.5 : 0;
-    const torsoW = Math.round(18 * c.build);
-    const torsoX = 28 - Math.round(torsoW / 2);
-
-    ctx.save();
-    ctx.translate(0, bob);
-    ctx.strokeStyle = "#3B2314";
-    ctx.lineWidth = 2;
-
-    // Back leg
-    ctx.fillStyle = c.pants;
-    ctx.save();
-    ctx.translate(28, 43);
-    ctx.rotate(-stride * 0.055);
-    ctx.fillRect(-4, 0, 8, c.shorts ? 8 : 14);
-    ctx.strokeRect(-4, 0, 8, c.shorts ? 8 : 14);
-    ctx.fillStyle = c.id === "darlene" ? "#241914" : (c.id === "dan" ? "#4A3222" : (c.id === "dj" ? "#C42B22" : "#FCF7F1"));
-    ctx.fillRect(-4, (c.shorts ? 8 : 13) + liftR, 11, 4.5);
-    ctx.strokeRect(-4, (c.shorts ? 8 : 13) + liftR, 11, 4.5);
-    ctx.restore();
-
-    // Torso
-    ctx.fillStyle = c.shirt;
-    ctx.fillRect(torsoX, 27, torsoW, 18);
-    ctx.strokeRect(torsoX, 27, torsoW, 18);
-
-    // Front leg
-    ctx.fillStyle = c.pants;
-    ctx.save();
-    ctx.translate(28, 43);
-    ctx.rotate(stride * 0.055);
-    ctx.fillRect(-4, 0, 8, c.shorts ? 8 : 14);
-    ctx.strokeRect(-4, 0, 8, c.shorts ? 8 : 14);
-    ctx.fillStyle = c.id === "darlene" ? "#241914" : (c.id === "dan" ? "#4A3222" : (c.id === "dj" ? "#C42B22" : "#FCF7F1"));
-    ctx.fillRect(-4, (c.shorts ? 8 : 13) + liftL, 12, 5);
-    ctx.strokeRect(-4, (c.shorts ? 8 : 13) + liftL, 12, 5);
-    ctx.restore();
-
-    // Head + profile nose
-    ctx.fillStyle = c.skin;
-    ctx.beginPath();
-    ctx.arc(29, 17, 9.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(37, 15);
-    ctx.lineTo(41.5, 18);
-    ctx.lineTo(37, 20);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Hair
-    ctx.fillStyle = c.hair;
-    ctx.beginPath();
-    ctx.arc(28, 14, 10.5, Math.PI * 0.72, Math.PI * 2.05);
-    ctx.fill();
-
-    if (c.beard) {
-      ctx.fillStyle = c.hair;
-      ctx.beginPath();
-      ctx.arc(31, 21, 7.2, -0.2, Math.PI * 1.05);
-      ctx.fill();
-    }
-
-    ctx.fillStyle = "#3B2314";
-    ctx.fillRect(33, 15.5, 2.6, 2.8);
-    if (c.glasses) {
-      ctx.strokeStyle = "#3B2314";
-      ctx.lineWidth = 1.3;
-      ctx.strokeRect(32, 14.5, 5.5, 4.5);
-    }
-
-    // Swinging arm
-    ctx.fillStyle = c.shirt;
-    ctx.save();
-    ctx.translate(28, 30);
-    ctx.rotate(stride * 0.045);
-    ctx.fillRect(-3.5, 0, 7, 13);
-    ctx.strokeRect(-3.5, 0, 7, 13);
-    ctx.restore();
-    ctx.restore();
-  }
-
-  function drawSeatedFrame(ctx, c, mode) {
-    const torsoW = Math.round(22 * c.build);
-    const torsoX = 28 - Math.round(torsoW / 2);
-    const bob = (mode === 1 && c.id === "dj") ? -2.5 : 0;
-    ctx.save();
-    ctx.translate(0, bob);
-    ctx.strokeStyle = "#3B2314";
-    ctx.lineWidth = 2;
-
-    // Legs on sofa cushion
-    ctx.fillStyle = c.pants;
-    ctx.fillRect(15, 43, 10, 7); ctx.strokeRect(15, 43, 10, 7);
-    ctx.fillRect(31, 43, 10, 7); ctx.strokeRect(31, 43, 10, 7);
-    const tapY = (mode === 2 && c.id === "dan") ? -3 : 0;
-    ctx.fillRect(16, 49, 8, 8); ctx.strokeRect(16, 49, 8, 8);
-    ctx.fillRect(32, 49 + tapY, 8, 8); ctx.strokeRect(32, 49 + tapY, 8, 8);
-
-    // Torso
-    ctx.fillStyle = c.shirt;
-    ctx.fillRect(torsoX, 27, torsoW, 18);
-    ctx.strokeRect(torsoX, 27, torsoW, 18);
-
-    // Idle actions
-    ctx.fillStyle = c.skin;
-    if (c.id === "dan" && mode === 1) {
-      ctx.fillRect(36, 24, 6, 11);
-      ctx.fillStyle = "#FCF7F1";
-      ctx.fillRect(33, 19, 8, 8); ctx.strokeRect(33, 19, 8, 8);
-    } else if (c.id === "roseanne" && mode === 1) {
-      ctx.fillRect(39, 17, 6, 14);
-    } else if (c.id === "darlene" && mode === 1) {
-      ctx.fillStyle = c.shirt;
-      ctx.fillRect(17, 34, 22, 7); ctx.strokeRect(17, 34, 22, 7);
-    } else {
-      ctx.fillRect(12, 31, 6, 11);
-      ctx.fillRect(38, 31, 6, 11);
-    }
-
-    // Head
-    ctx.fillStyle = c.skin;
-    ctx.beginPath(); ctx.arc(28, 17, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = c.hair;
-    ctx.beginPath(); ctx.arc(28, 14, 10.8, Math.PI, 0); ctx.fill();
-    if (c.beard) { ctx.fillStyle = c.hair; ctx.fillRect(20, 21, 16, 5.5); }
-
-    // Eyes / blink / hair-flip smirk
-    ctx.fillStyle = "#3B2314";
-    if (mode === 2) {
-      ctx.fillRect(22, 17, 4, 1.5); ctx.fillRect(30, 17, 4, 1.5);
-    } else {
-      ctx.fillRect(23, 15.5, 2.5, 3); ctx.fillRect(30.5, 15.5, 2.5, 3);
-    }
-    if (c.id === "becky" && mode === 1) {
-      ctx.strokeStyle = c.hair;
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(33, 14, 9, -0.8, 0.7); ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  CAST.forEach((c, row) => {
-    for (let col = 0; col < 4; col++) {
-      sctx.save(); sctx.translate(col * FW, row * FH); drawSideWalkFrame(sctx, c, col); sctx.restore();
-    }
-    for (let m = 0; m < 3; m++) {
-      sctx.save(); sctx.translate((4 + m) * FW, row * FH); drawSeatedFrame(sctx, c, m); sctx.restore();
-    }
-  });
-
-  const canvas = document.getElementById("cast-stage");
-  const ctx = canvas.getContext("2d");
-  let actors = [];
-  let frameTick = 0;
-  let castRafId = null;
-
-  function resizeCastCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(LOGICAL_W * dpr);
-    canvas.height = Math.floor(LOGICAL_H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function resetCastAnimation() {
-    resizeCastCanvas();
-    frameTick = 0;
-    actors = CAST.map((c, row) => ({
-      ...c,
-      row,
-      x: c.startX,
-      y: c.floorY,
-      state: "waiting",
-      jumpStartX: c.targetX,
-      jumpProgress: 0,
-      landTimer: 0,
-      idleTimer: 35 + row * 18,
-      idleMode: 0,
-      sfxPlayed: false
-    }));
-    if (actors.length > 0) actors[0].state = "walking";
-    if (!castRafId) {
-      castRafId = requestAnimationFrame(stepCast);
-    }
-  }
-
-  function stepCast() {
-    castRafId = null;
-    frameTick++;
-    ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
-
-    actors.forEach((a, i) => {
-      if (a.state === "waiting") return;
-
-      if (a.state === "walking") {
-        const dir = a.targetX > a.x ? 1 : -1;
-        const launchX = a.targetX - dir * a.jumpDist;
-        a.x += dir * 2.9;
-        const col = Math.floor(frameTick / 7) % 4;
-        ctx.save();
-        if (dir < 0) {
-          ctx.translate(a.x + a.w / 2, a.floorY);
-          ctx.scale(-1, 1);
-          ctx.drawImage(sheet, col * FW, a.row * FH, FW, FH, -a.w / 2, 0, a.w, a.h);
-        } else {
-          ctx.drawImage(sheet, col * FW, a.row * FH, FW, FH, a.x, a.floorY, a.w, a.h);
-        }
-        ctx.restore();
-
-        if ((dir > 0 && a.x >= launchX) || (dir < 0 && a.x <= launchX)) {
-          a.jumpStartX = a.x;
-          a.jumpProgress = 0;
-          a.state = "jumping";
-          if (!a.sfxPlayed) {
-            a.sfxPlayed = true;
-            sfxCouchJump(i);
-          }
-        }
-      } else if (a.state === "jumping") {
-        const dir = a.targetX >= a.jumpStartX ? 1 : -1;
-        a.jumpProgress = Math.min(1, a.jumpProgress + 0.06);
-        const t = a.jumpProgress;
-        const x = a.jumpStartX + (a.targetX - a.jumpStartX) * t;
-        const y = (a.floorY + (a.sitY - a.floorY) * t) - (38 * 4 * t * (1 - t));
-        const col = t < 0.72 ? 1 : 4;
-        ctx.save();
-        if (dir < 0) {
-          ctx.translate(x + a.w / 2, y);
-          ctx.scale(-1, 1);
-          ctx.drawImage(sheet, col * FW, a.row * FH, FW, FH, -a.w / 2, 0, a.w, a.h);
-        } else {
-          ctx.drawImage(sheet, col * FW, a.row * FH, FW, FH, x, y, a.w, a.h);
-        }
-        ctx.restore();
-
-        if (t >= 1) {
-          a.x = a.targetX;
-          a.y = a.sitY;
-          a.landTimer = 8;
-          a.state = "landing";
-          if (i + 1 < actors.length && actors[i + 1].state === "waiting") {
-            actors[i + 1].state = "walking";
-          }
-        }
-      } else if (a.state === "landing") {
-        a.landTimer--;
-        const squash = Math.sin((1 - a.landTimer / 8) * Math.PI);
-        ctx.save();
-        ctx.translate(a.x + a.w / 2, a.sitY + a.h);
-        ctx.scale(1 + squash * 0.1, 1 - squash * 0.1);
-        ctx.drawImage(sheet, 4 * FW, a.row * FH, FW, FH, -a.w / 2, -a.h, a.w, a.h);
-        ctx.restore();
-        if (a.landTimer <= 0) a.state = "sitting";
-      } else {
-        a.idleTimer--;
-        if (a.idleTimer <= 0) {
-          a.idleMode = (a.idleMode + 1) % 3;
-          a.idleTimer = a.idleMode === 0 ? 68 + Math.floor(Math.random() * 60) : 34;
-        }
-        const breathe = Math.sin(frameTick * 0.06 + i) * 1.1;
-        ctx.drawImage(sheet, (4 + a.idleMode) * FW, a.row * FH, FW, FH, a.x, a.sitY + breathe, a.w, a.h);
-      }
-    });
-
-    castRafId = requestAnimationFrame(stepCast);
-  }
-
-  window.addEventListener("resize", resizeCastCanvas);
-  window.resetCastAnimation = resetCastAnimation;
-  resetCastAnimation();
-})();
-
-// ==================== LEVELS & 500+ QUESTION BANK ====================
 const LEVELS = [
   { id: 0, name: "Conner House", sub: "Living Room Basics • Easy", icon: "🛋️", color: "#E28413", target: 12 },
   { id: 1, name: "Wellman Plastics", sub: "Work & Family • Medium", icon: "🏭", color: "#1D4E3D", target: 13 },
@@ -1177,7 +842,6 @@ const LEVELS = [
   { id: 4, name: "Lanford Lanes", sub: "Superfan Final • Expert", icon: "🎳", color: "#6A1B4D", target: 16 }
 ];
 
-// Core verified facts per location + systematic variation bank to exceed 100 distinct questions per level
 const CORE_QUESTIONS_BY_LEVEL = {
   0: [
     ["In what fictional Illinois town is Roseanne set?", ["Springfield", "Lanford", "Evanston", "Peoria"], 1],
@@ -1291,356 +955,13 @@ const CORE_QUESTIONS_BY_LEVEL = {
   ]
 };
 
-// Expand each level to >= 100 distinct questions using only direct question text
 function buildExpandedBank() {
   const bank = {};
-  const variantsByLevel = {
-    0: [
-      ["Which family member is the eldest Conner child?", ["Becky", "Darlene", "DJ", "Jerry"], 0],
-      ["Which family member is the middle Conner child?", ["Becky", "Darlene", "DJ", "Jerry"], 1],
-      ["Which family member is the youngest original Conner child?", ["Becky", "Darlene", "DJ", "Jerry"], 2],
-      ["What is Dan Conner's middle name?", ["Robert", "Thomas", "Joseph", "Arthur"], 0],
-      ["What is Roseanne's maiden name?", ["Harris", "Conner", "Healy", "Bartlett"], 0],
-      ["What is the name of Roseanne's older aunt?", ["Auntie Barbara", "Auntie Jessie", "Auntie Sylvia", "Auntie Ruth"], 0],
-      ["Which pet does the Conner family have in early seasons?", ["A golden retriever", "A tabby cat", "A parakeet", "A turtle"], 0],
-      ["What is the Conner family's home state?", ["Indiana", "Illinois", "Iowa", "Wisconsin"], 1],
-      ["What is the name of the Conner family's station wagon?", ["The Vista Cruiser", "The Country Squire", "The Pinto", "The Chevette"], 0],
-      ["Who is Dan's longtime fishing and poker partner?", ["Chuck Mitchell", "Leon Carp", "Booker Brooks", "Fred"], 0],
-      ["What is the name of Becky and Darlene's bedroom wall decor?", ["Concert posters", "Framed diplomas", "Wallpaper stripes", "Sports pennants"], 0],
-      ["Which holiday episode features Roseanne dressed as a witch?", ["Halloween", "Thanksgiving", "Christmas", "New Year's"], 0],
-      ["What does Dan build in the Conner basement?", ["A motorcycle", "A boat", "A sauna", "A bar"], 0],
-      ["What is Roseanne's coffee mug slogan in the kitchen?", ["World's Okayest Mom", "No plain mug", "Domestic Goddess", "Lanford Pride"], 1],
-      ["Which Conner child wins a spelling bee?", ["Becky", "Darlene", "DJ", "Jerry"], 2],
-      ["What is the name of the Conner family's dog?", ["Snickers", "Buster", "Duke", "Max"], 0],
-      ["Which character is famous for dry sarcasm at the dinner table?", ["Darlene", "DJ", "Dan", "Jackie"], 0],
-      ["Who often brings groceries or leftovers to the Conner house?", ["Jackie", "Leon", "Booker", "Mark"], 0],
-      ["What is the Conner kitchen floor pattern?", ["Linoleum tiles", "Hardwood planks", "Wall-to-wall carpet", "Slate stone"], 0],
-      ["Which Conner parent handles the monthly bill stack?", ["Roseanne", "Dan", "Jackie", "Becky"], 0],
-      ["What is the name of Dan's remodeling business partner?", ["Bob", "Chuck", "Ziggy", "Ed"], 0],
-      ["Which TV network aired the original run of Roseanne?", ["CBS", "NBC", "ABC", "FOX"], 2],
-      ["What is the name of the Conner family's neighbor across the alley?", ["Crystal Anderson", "Nancy Bartlett", "Bev Harris", "Bonnie"], 0],
-      ["Which character frequently interrupts family arguments with jokes?", ["Jackie", "Ed", "Leon", "Art"], 0],
-      ["What is Roseanne's favorite beverage at home?", ["Diet cola", "Coffee", "Root beer", "Iced tea"], 1],
-      ["Which Conner kid has a school locker feud?", ["Darlene", "Becky", "DJ", "Jerry"], 0],
-      ["What is the name of the Conner family's next-door neighbor in early seasons?", ["Anne-Marie Tilden", "Kathy Bowman", "Crystal Anderson", "Bonnie"], 0],
-      ["Who helps Dan fix the plumbing in the house?", ["Dan himself", "Leon", "Booker", "Fred"], 0],
-      ["What is the name of Roseanne's sister's dog?", ["None", "Spot", "Rex", "Buddy"], 0],
-      ["Which room hosts most of the family's big arguments?", ["Living room", "Garage", "Attic", "Porch"], 0],
-      ["What is the Conner family's financial status in Season 1?", ["Working class", "Wealthy", "Aristocratic", "Tech moguls"], 0],
-      ["Which character wears oversized flannel shirts around the house?", ["Dan", "Leon", "Booker", "Art"], 0],
-      ["What is the name of the Conner's porch light fixture?", ["Standard globe", "Neon sign", "Spotlight", "Lantern"], 0],
-      ["Who organizes the Conner family Thanksgiving dinner?", ["Roseanne", "Bev", "Jackie", "Becky"], 0],
-      ["What is the name of DJ's school teacher in an early episode?", ["Ms. Crane", "Ms. Pack", "Mrs. Davis", "Mr. Collins"], 0],
-      ["Which Conner sibling borrows clothes without asking?", ["Darlene", "DJ", "Dan", "Jerry"], 0],
-      ["What is the name of the Conner's TV set style?", ["Console television", "Wall projector", "Tablet", "Smart TV"], 0],
-      ["Who visits the Conner house unannounced the most?", ["Jackie", "Leon", "Booker", "Ziggy"], 0],
-      ["What is the Conner family's favorite takeout food?", ["Chinese food", "Sushi", "Tapas", "Fondue"], 0],
-      ["Which character writes poetry in the Conner household?", ["Darlene", "Dan", "DJ", "Mark"], 0],
-      ["What is the name of the Conner's front hallway rug?", ["Runner rug", "Bearskin", "Persian silk", "AstroTurf"], 0],
-      ["Who stays up late watching TV on the couch?", ["Dan and Roseanne", "Bev and Leon", "Mark and Becky", "Ed and Crystal"], 0],
-      ["What is the name of the Conner's back-door step?", ["Concrete stoop", "Marble stairs", "Spiral ramp", "Decking"], 0],
-      ["Which holiday features the Conner family's famous radio/TV marathon?", ["Halloween", "Thanksgiving", "Christmas", "Labor Day"], 0],
-      ["What is the Conner family's attitude toward Bev's guilt trips?", ["Skeptical humor", "Complete obedience", "Formal debates", "Silence"], 0],
-      ["Which character's bedroom is upstairs at the Conners'?", ["Becky and Darlene", "Jackie and Fred", "Leon and Scott", "Bev and Al"], 0],
-      ["What is the name of DJ's imaginary or childhood friend phase?", ["None", "Barnaby", "Barnaby's twin", "Captain Zip"], 0],
-      ["Who often mediates between Becky and Darlene?", ["Roseanne", "Leon", "Booker", "Art"], 0],
-      ["What is the Conner family's stance on fancy dinner parties?", ["Prefer casual food", "Love black tie", "Hire caterers", "Eat out nightly"], 0],
-      ["Which character is known for loud, unmistakable laughter?", ["Roseanne", "DJ", "Mark", "Booker"], 0],
-      ["What is the name of the Conner's dining table material?", ["Wood laminate", "Glass", "Marble", "Steel"], 0],
-      ["Which Conner family member keeps a diary or journal?", ["Darlene", "Dan", "Chuck", "Ziggy"], 0],
-      ["What is the Conner family's favorite board/card game night vibe?", ["Competitive banter", "Strict silence", "Golf rules", "Chess clocks"], 0],
-      ["Who gets stuck with dish duty after big meals?", ["Rotating kids", "Butler", "Neighbors", "Mail carrier"], 0],
-      ["What is the name of the Conner's hallway closet?", ["Coat closet", "Wine cellar", "Safe room", "Pantry"], 0],
-      ["Which character frequently teases DJ about his hair?", ["Roseanne and sisters", "Leon", "Booker", "Art"], 0],
-      ["What is the Conner's front yard feature?", ["Lawn and porch", "Tennis court", "Pool", "Helipad"], 0],
-      ["Which season introduces Jerry Garcia Conner?", ["Season 8", "Season 1", "Season 3", "Season 5"], 0],
-      ["What is the Conner family's main source of comedy?", ["Everyday survival", "Spy missions", "Sci-fi travel", "Royal court"], 0],
-      ["Who helps Roseanne keep calm during holidays?", ["Jackie", "Bev", "Kathy", "Nancy"], 0],
-      ["What is the Conner's living room lamp style?", ["Table lamps", "Chandeliers", "Neon tubes", "Torches"], 0],
-      ["Which Conner child attends college later in the run?", ["Darlene", "DJ", "Jerry", "None"], 0],
-      ["What is the Conner family's motto in spirit?", ["Stick together", "Every person out", "Move to NYC", "Buy a yacht"], 0],
-      ["Who brings the biggest energy into the living room?", ["Jackie", "Booker", "Art", "Scott"], 0],
-      ["What is the Conner's thermostat rule?", ["Don't touch it", "Set to 85", "Turn off winter", "AC all year"], 0]
-    ],
-    1: [
-      ["What type of business is Wellman Plastics?", ["Manufacturing plant", "Bakery", "Law firm", "Travel agency"], 0],
-      ["Which union represents workers at Wellman Plastics?", ["Local union", "Actors Guild", "Writers Guild", "Bar Association"], 0],
-      ["What happens to Wellman Plastics in a major storyline?", ["Strike and closure", "IPO on NYSE", "Bought by NASA", "Converted to zoo"], 0],
-      ["Who leads picket-line morale with Roseanne?", ["Jackie", "Leon", "Art", "Scott"], 0],
-      ["What is the name of the factory breakroom staple?", ["Coffee and donuts", "Espresso martinis", "Caviar", "Sushi"], 0],
-      ["Which character works at Rodbell's alongside Roseanne?", ["Jackie", "Dan", "DJ", "Ed"], 0],
-      ["What is Leon Carp's personality trait at Rodbell's?", ["Perfectionist boss", "Sleepy guard", "Quiet chef", "DJ"], 0],
-      ["What is Booker Brooks's attitude toward management?", ["Cynical and aloof", "Overly cheerful", "Shy", "Formal"], 0],
-      ["Which job does Dan take when drywall work slows?", ["City garage", "Banker", "Pilot", "Chef"], 0],
-      ["What is Crystal Anderson's job in early seasons?", ["Waitress / clerk", "Judge", "Astronaut", "Architect"], 0],
-      ["Who is Mark Healy's brother?", ["David Healy", "Booker", "Leon", "Chuck"], 0],
-      ["What trade does Mark Healy pursue?", ["Auto mechanic", "Neurosurgeon", "Opera singer", "Architect"], 0],
-      ["What interest does David Healy have?", ["Art and drawing", "Golf", "Stocks", "Polo"], 0],
-      ["What is Lanford Mall's main food-court vibe?", ["Midwest shopping", "Luxury couture", "Ski resort", "Beach boardwalk"], 0],
-      ["Who is Chuck Mitchell's wife?", ["Anne-Marie", "Crystal", "Nancy", "Bonnie"], 0],
-      ["What is Ed Conner's profession?", ["Traveling salesman", "Dentist", "Mayor", "Judge"], 0],
-      ["Which character clashes with Ed Conner over fatherhood?", ["Dan", "Leon", "Booker", "Mark"], 0],
-      ["What is Jackie's career pivot in later seasons?", ["Police academy", "Flight attendant", "Stockbroker", "Chef"], 0],
-      ["What is Nancy Bartlett's business venture?", ["Lunch Box co-owner", "Car wash", "Gym", "Bank"], 0],
-      ["Who is Bev Harris's late husband?", ["Al Harris", "Ed Conner", "Leon Carp", "Fred"], 0],
-      ["What is Nana Mary's attitude toward nursing homes?", ["Defiant", "Eager", "Indifferent", "Shy"], 0],
-      ["Which character works at the beauty salon?", ["Roseanne (briefly)", "Dan", "DJ", "Mark"], 0],
-      ["What causes tension on the Wellman assembly line?", ["Quotas and pay", "Uniform colors", "Parking spots", "Music"], 0],
-      ["Who represents coworkers during factory disputes?", ["Roseanne", "Booker", "Art", "Scott"], 0],
-      ["What is the name of the town's manufacturing era?", ["Industrial Lanford", "Silicon Lanford", "Resort Lanford", "Alpine Lanford"], 0],
-      ["Which character's wedding surprises the family?", ["Crystal and Ed", "Leon and Scott", "Jackie and Fred", "Mark and Becky"], 0],
-      ["What is Dan's reaction to layoffs?", ["Stress and hustle", "Retirement", "Moving to LA", "Law school"], 0],
-      ["Who is Lonnie Anderson's biological father?", ["Late husband", "Dan", "Ed", "Chuck"], 0],
-      ["What is the tone of workplace episodes at Wellman?", ["Gritty comedy", "Sitcom farce", "Musical", "Courtroom drama"], 0],
-      ["Which coworker is Roseanne's closest ally on the floor?", ["Crystal", "Leon", "Booker", "Art"], 0],
-      ["What is the name of the Lanford school district?", ["Lanford Public", "Metro Prep", "Ivy Academy", "Bayview"], 0],
-      ["Which character tries telemarketing?", ["Roseanne and Jackie", "Dan and Chuck", "Mark and David", "Bev and Ed"], 0],
-      ["What is the main obstacle for Becky's college plans?", ["Money", "Grades", "Distance", "Weather"], 0],
-      ["Who helps Dan with drywall jobs?", ["Crew / friends", "Robots", "Tourists", "Actors"], 0],
-      ["What is the name of the local hardware/supply run?", ["Lumber yard", "Jewelry box", "Boutique", "Gallery"], 0],
-      ["Which character gives unsolicited career advice?", ["Bev Harris", "DJ", "Andy", "Jerry"], 0],
-      ["What is the dress code at Rodbell's?", ["Uniform aprons", "Tuxedos", "Swimwear", "Lab coats"], 0],
-      ["Which coworker quits in solidarity?", ["Roseanne", "Leon", "Art", "Scott"], 0],
-      ["What is Dan's pride point about his work?", ["Craftsmanship", "Shortcuts", "Title", "Corner office"], 0],
-      ["Who visits Rodbell's to cause trouble?", ["Bev", "Chuck", "Ziggy", "Mark"], 0],
-      ["What is the economic theme of Season 2–4?", ["Making ends meet", "Tech boom", "Royal intrigue", "Space race"], 0],
-      ["Which character gets a ticket or badge storyline?", ["Jackie", "Dan", "DJ", "Becky"], 0],
-      ["What is the name of the town's main employer reference?", ["Wellman Plastics", "Acme Co.", "Stark", "Dunder Mifflin"], 0],
-      ["Which relationship tests Becky's independence?", ["Mark Healy", "Booker", "Leon", "Fred"], 0],
-      ["What is Darlene's attitude toward part-time jobs?", ["Reluctant", "Obsessed", "Enthusiastic", "Formal"], 0],
-      ["Who is the eccentric artist in the family orbit?", ["David Healy", "Ed Conner", "Chuck", "Art"], 0],
-      ["What is the mood of the Wellman strike episodes?", ["Solidarity & wit", "Slapstick only", "Sci-fi", "Horror"], 0],
-      ["Which character hosts family gatherings at their house?", ["Roseanne", "Leon", "Booker", "Art"], 0],
-      ["What is the nickname for Dan's crew?", ["The guys", "The executives", "The cadets", "The poets"], 0],
-      ["Which character's job involves late shifts?", ["Dan", "Bev", "Andy", "Jerry"], 0],
-      ["What is the recurring gag about paychecks?", ["Stretching dollars", "Swiss accounts", "Gold bars", "Crypto"], 0],
-      ["Who is the sharpest critic of corporate bosses?", ["Roseanne", "DJ", "Andy", "Mark"], 0],
-      ["What is the setting of the Season 1 opening credits?", ["Family & work", "Beach resort", "Space station", "Castle"], 0],
-      ["Which character has a stint in sales?", ["Ed Conner", "DJ", "Andy", "Jerry"], 0],
-      ["What is the Lanford working-class ethos?", ["Humor under pressure", "Status climbing", "Silence", "Luxury"], 0],
-      ["Who is most likely to defend a coworker?", ["Roseanne", "Leon", "Bev", "Art"], 0],
-      ["What is the result of the Conner family's budgeting?", ["Creative fixes", "Bankruptcy", "Casino wins", "Inheritance"], 0],
-      ["Which character takes night classes or workshops?", ["Darlene", "Dan", "Ed", "Chuck"], 0],
-      ["What is the name of the diner's rival concept?", ["Corporate chains", "Food trucks", "Cafeterias", "Bistros"], 0],
-      ["Who brings comic relief to HR/boss scenes?", ["Jackie", "Mark", "DJ", "Jerry"], 0],
-      ["What is the legacy of Wellman Plastics in the show?", ["End of an era", "Grand opening", "Theme park", "Museum"], 0],
-      ["Which character values loyalty above status?", ["Dan", "Leon", "Bev", "Art"], 0],
-      ["What is the Conner family's reaction to bad bosses?", ["Satire", "Flattery", "Resignation", "Silence"], 0],
-      ["Which character's arc centers on growing up fast?", ["Becky", "Bev", "Nana Mary", "Art"], 0],
-      ["What is the overall tone of the work arcs?", ["Grounded & funny", "Melodrama", "Sitcom canned", "Noir"], 0]
-    ],
-    2: [
-      ["What is the atmosphere of The Lobo Lounge?", ["Neighborhood tavern", "Cocktail lounge", "Sports arena", "Coffee shop"], 0],
-      ["Who often plays pool or darts at The Lobo?", ["Dan and friends", "Bev and Nana", "Becky and DJ", "Leon and Scott"], 0],
-      ["Which drink is a staple order at a Lanford bar?", ["Draft beer", "Matcha latte", "Smoothie", "Espresso"], 0],
-      ["Who is the bartender most associated with The Lobo?", ["Bonnie", "Jackie", "Bev", "Nancy"], 0],
-      ["What is the vibe of Lanford Lanes?", ["Bowling alley", "Ice rink", "Opera house", "Museum"], 0],
-      ["Which character joins bowling league nights?", ["Dan and Roseanne", "Leon", "Booker", "Art"], 0],
-      ["What is Fisher's role in Jackie's storyline?", ["Abusive ex", "Chef", "Mayor", "Coach"], 0],
-      ["How does the family respond to Jackie's trouble?", ["Rally together", "Ignore her", "Move away", "Blame DJ"], 0],
-      ["What is Fred's profession?", ["Therapist / counselor", "Pilot", "Judge", "Architect"], 0],
-      ["What is the name of Jackie and Fred's son?", ["Andy", "Jerry", "Mark", "Ed"], 0],
-      ["Who is Molly Tilden?", ["Neighbor teen", "Bartender", "Judge", "Coach"], 0],
-      ["What is Kathy Bowman's personality?", ["Snobbish neighbor", "Shy poet", "Mechanic", "Chef"], 0],
-      ["Which event brings neighbors together in Lanford?", ["Block parties", "Galas", "Regattas", "Auctions"], 0],
-      ["What is Ziggy's lifestyle?", ["Free spirit", "Corporate VP", "Professor", "Judge"], 0],
-      ["Which character is famous for blunt barroom truths?", ["Roseanne", "DJ", "Andy", "Jerry"], 0],
-      ["What is the name of the town's tavern nickname?", ["The Lobo", "The Pub", "The Cellar", "The Deck"], 0],
-      ["Who hosts poker games with Dan?", ["Chuck Mitchell", "Leon", "Fred", "Art"], 0],
-      ["What is the tone of late-night Lobo scenes?", ["Camaraderie", "Formal debate", "Slapstick", "Horror"], 0],
-      ["Which character's wedding is in Season 8?", ["Leon and Scott", "Dan and Bev", "DJ and Molly", "Art and Bonnie"], 0],
-      ["What is a classic bowling-alley snack?", ["Nachos & fries", "Macarons", "Caviar", "Fondue"], 0],
-      ["Who is the most dramatic relative at weddings?", ["Bev Harris", "DJ", "Chuck", "Bonnie"], 0],
-      ["What is Jackie's signature physical comedy?", ["Clumsy reactions", "Tap dancing", "Juggling", "Magic"], 0],
-      ["Which character has a secret or surprising past?", ["Ziggy", "Andy", "Jerry", "Mark"], 0],
-      ["What is the rivalry in Lanford sports?", ["High school pride", "Pro franchises", "Tennis clubs", "Polo"], 0],
-      ["Who is the steady anchor in bar scenes?", ["Dan", "Jackie", "Bev", "Nancy"], 0],
-      ["What is the name of the jukebox staple vibe?", ["Classic rock", "Opera", "Smooth jazz", "Polka"], 0],
-      ["Which character brings a date to The Lobo?", ["Jackie", "DJ", "Andy", "Jerry"], 0],
-      ["What is the town's attitude toward outsiders?", ["Curious & wry", "Hostile", "Formal", "Indifferent"], 0],
-      ["Who is Bonnie's closest bar regular?", ["Roseanne", "Leon", "Fred", "Scott"], 0],
-      ["What is the best cure for a bad Lanford week?", ["Friends & drinks", "Galas", "Cruises", "Retreats"], 0],
-      ["Which character's humor is deadpan?", ["Darlene", "Jackie", "Bev", "Crystal"], 0],
-      ["What is the setting of many Season 5–7 laughs?", ["Lanford hangouts", "Space", "Submarine", "Castle"], 0],
-      ["Who is Dan's sounding board outside the house?", ["Chuck", "Leon", "Fred", "Art"], 0],
-      ["What is the name of the alley behind the bar?", ["Service alley", "Boulevard", "Boardwalk", "Promenade"], 0],
-      ["Which character gets the biggest laugh at the bar?", ["Roseanne", "DJ", "Andy", "Mark"], 0],
-      ["What is a recurring theme of town episodes?", ["Small-town bonds", "Espionage", "Sci-fi", "Western"], 0],
-      ["Who is most likely to sing karaoke or toast?", ["Jackie", "Darlene", "DJ", "Chuck"], 0],
-      ["What is the visual palette of The Lobo?", ["Warm amber & wood", "Neon pink", "All white", "Chrome"], 0],
-      ["Which character's ex shows up unexpectedly?", ["Jackie", "DJ", "Andy", "Jerry"], 0],
-      ["What is the bowling score gag in sitcoms?", ["Gutters & spares", "Perfect 300s", "Cricket", "Birdies"], 0],
-      ["Who defends the Conners' honor in town?", ["Dan", "Leon", "Art", "Scott"], 0],
-      ["What is the tone of the Season 8 wedding arc?", ["Warm & progressive", "Dark", "Silent", "Melodrama"], 0],
-      ["Which character loves a good gossip session?", ["Jackie", "Dan", "Chuck", "Mark"], 0],
-      ["What is the Conner family's bar etiquette?", ["Banter & loyalty", "Table manners", "Dress codes", "Silence"], 0],
-      ["Who is the most unpredictable guest?", ["Bev Harris", "DJ", "Andy", "Jerry"], 0],
-      ["What is the main prop at Lanford Lanes?", ["Bowling balls", "Golf clubs", "Rackets", "Pucks"], 0],
-      ["Which character's romance is rockiest?", ["Jackie", "Bonnie", "Art", "Scott"], 0],
-      ["What is the heart of the Lobo Lounge episodes?", ["Chosen family", "Corporate mergers", "Spycraft", "Courtroom"], 0],
-      ["Who keeps the peace when tempers flare?", ["Dan", "Bev", "Nancy", "Kathy"], 0],
-      ["What is the classic sitcom trope in bar episodes?", ["Misunderstandings", "Time loops", "Heists", "Musicals"], 0],
-      ["Which character is sharpest with comebacks?", ["Roseanne", "DJ", "Andy", "Mark"], 0],
-      ["What is the Lanford night-out rule?", ["Watch out for Bev", "No jokes", "Early curfew", "Tuxedos"], 0],
-      ["Who is the most loyal friend in Lanford?", ["Chuck", "Leon", "Art", "Scott"], 0],
-      ["What is the mood of the bowling episodes?", ["Playful rivalry", "Grim", "Formal", "Surreal"], 0],
-      ["Which character's advice is least reliable?", ["Bev", "Dan", "Bonnie", "Chuck"], 0],
-      ["What is the staple of Lanford nights?", ["Shared stories", "Silences", "Lectures", "Memos"], 0],
-      ["Who brings energy to every scene?", ["Jackie", "DJ", "Andy", "Jerry"], 0],
-      ["What is the Conner family's view on town drama?", ["Entertained", "Terrified", "Clueless", "Formal"], 0],
-      ["Which character's exit/entrance steals focus?", ["Roseanne", "Art", "Scott", "Mark"], 0],
-      ["What is the enduring charm of The Lobo?", ["Timeless hangout", "High tech", "Luxury", "Mystery"], 0],
-      ["Who makes the best toast?", ["Dan", "Leon", "Art", "Scott"], 0],
-      ["What is the vibe of the Season 6–8 ensemble?", ["Tight-knit", "Strangers", "Rivals", "Formal"], 0],
-      ["Which character is always ready for a comeback?", ["Darlene", "DJ", "Andy", "Mark"], 0],
-      ["What is the takeaway from Lanford nights?", ["Laughter heals", "Money rules", "Silence wins", "Fame lasts"], 0],
-      ["Who anchors the comedy in every hangout?", ["Roseanne & Dan", "Leon & Scott", "Art & Bonnie", "Fred & Andy"], 0]
-    ],
-    3: [
-      ["What is the main menu item at The Lunch Box?", ["Loose-meat sandwiches", "Sushi rolls", "Tacos", "Crepes"], 0],
-      ["Who co-founded The Lunch Box?", ["Roseanne and Jackie", "Dan and Chuck", "Leon and Scott", "Mark and David"], 0],
-      ["What is the Lunch Box's interior style?", ["Retro diner", "Minimalist loft", "Sports bar", "Nightclub"], 0],
-      ["Which character helps finance or run the diner?", ["Nancy / Bev arc", "DJ", "Andy", "Jerry"], 0],
-      ["What is the Season 9 lottery twist?", ["Mega jackpot win", "Tax audit only", "Lost ticket", "Charity gala"], 0],
-      ["Which character's marriage is central to Season 6?", ["Darlene and David", "Jackie and Leon", "Bev and Chuck", "DJ and Bonnie"], 0],
-      ["What is Harris Conner Healy's relationship to Roseanne?", ["Granddaughter", "Niece", "Sister", "Cousin"], 0],
-      ["What is the famous sitcom-parody episode?", ["'Lanford Daze'", "'Roseambo'", "Both", "Neither"], 2],
-      ["Which character is known for poetic monologues?", ["Darlene", "Dan", "Chuck", "Mark"], 0],
-      ["What is the Season 3 tornado episode's effect?", ["Family unity", "Move to NYC", "Divorce", "Lottery"], 0],
-      ["What is the finale's meta revelation?", ["Roseanne's story", "Dream season", "Alien plot", "Time travel"], 0],
-      ["Which character's death was revealed in the finale?", ["Dan Conner", "Jackie", "Darlene", "DJ"], 0],
-      ["What is the tone of the Season 9 finale?", ["Bittersweet", "Pure slapstick", "Musical", "Action"], 0],
-      ["Who wrote the famous 'domestic goddess' line?", ["Roseanne writers", "SNL", "Friends", "Cheers"], 0],
-      ["What is the Lunch Box's biggest challenge?", ["Cash flow", "Parking", "Dress code", "Noise"], 0],
-      ["Which character brings chaos to the diner?", ["Jackie", "DJ", "Andy", "Jerry"], 0],
-      ["What is the classic Season 5–7 arc for Becky?", ["Marriage & adulthood", "Astronaut", "Pop star", "Judge"], 0],
-      ["Which character's wedding was changed in the finale?", ["Jackie / Bev pairs", "Dan / Roseanne", "Becky / Mark", "Darlene / David"], 0],
-      ["What is the signature prop of the Lunch Box?", ["Counter & stools", "Pool table", "Jukebox", "Bowling lane"], 0],
-      ["Which guest star appeared in a diner arc?", ["Various cameos", "None", "Only Dan", "Only DJ"], 0],
-      ["What is the season count of the original run?", ["9 seasons", "5 seasons", "7 seasons", "11 seasons"], 0],
-      ["Which character's college years are in Chicago?", ["Darlene", "DJ", "Andy", "Jerry"], 0],
-      ["What is the famous Halloween costume era?", ["Seasons 1–9", "Season 1 only", "Season 9 only", "None"], 0],
-      ["Which character's poetry gets published/read?", ["Darlene", "Dan", "Mark", "Bev"], 0],
-      ["What is the diner's rivalry in Lanford?", ["Chain restaurants", "Libraries", "Banks", "Gyms"], 0],
-      ["Who is the most outspoken partner at the diner?", ["Roseanne", "DJ", "Andy", "Jerry"], 0],
-      ["What is the emotional peak of Season 9?", ["Finale confession", "Pilot", "Clip show", "Promo"], 0],
-      ["Which character's arc explores grief?", ["Roseanne", "Leon", "Art", "Scott"], 0],
-      ["What is the Lunch Box's legacy?", ["Sisterhood", "Corporate IPO", "Franchise", "Museum"], 0],
-      ["Which character is the sharpest critic of wealth?", ["Roseanne", "Bev", "Leon", "Scott"], 0],
-      ["What is the Season 8 baby's name?", ["Jerry Garcia Conner", "Bob", "Max", "Leo"], 0],
-      ["Which episode celebrates classic TV tropes?", ["Parody specials", "Documentaries", "News", "Sports"], 0],
-      ["What is the Conner family's reaction to sudden wealth?", ["Disbelief & humor", "Retirement", "Silence", "Snobbery"], 0],
-      ["Which character's humor anchors the finale?", ["Roseanne", "DJ", "Andy", "Mark"], 0],
-      ["What is the name of the diner's kitchen vibe?", ["Busy & loud", "Quiet library", "Spa", "Lab"], 0],
-      ["Which character's relationship is reimagined at the end?", ["Jackie's orientation", "Dan's job", "DJ's age", "Bev's name"], 0],
-      ["What is the tone of classic Season 4–6 episodes?", ["Sharp & warm", "Grim", "Cartoon", "Noir"], 0],
-      ["Which character's voiceover frames the ending?", ["Roseanne", "Dan", "Jackie", "Darlene"], 0],
-      ["What is the Lunch Box's best asset?", ["Food & heart", "Valet", "Rooftop", "Stage"], 0],
-      ["Which character's growth defines the middle run?", ["Darlene", "Art", "Scott", "Bonnie"], 0],
-      ["What is the famous lottery prize amount?", ["$108 million", "$1 million", "$10 million", "$500 million"], 0],
-      ["Which episode features Roseanne's anthem controversy?", ["Real-world tie-in", "Pilot", "Finale", "Clip show"], 0],
-      ["What is the Conner family's core bond?", ["Loyalty", "Wealth", "Fame", "Status"], 0],
-      ["Which character's scenes are most chaotic?", ["Jackie", "DJ", "Andy", "Jerry"], 0],
-      ["What is the diner's signature catchphrase energy?", ["No-nonsense", "Formal", "Whispered", "Scripted"], 0],
-      ["Which season had the biggest tonal shift?", ["Season 9", "Season 1", "Season 2", "Season 3"], 0],
-      ["What is the finale's lasting impact?", ["Debated & iconic", "Forgotten", "Universal", "Silent"], 0],
-      ["Which character's wit survives every twist?", ["Roseanne", "DJ", "Andy", "Jerry"], 0],
-      ["What is the Lunch Box's neighborhood role?", ["Gathering spot", "Bank", "Court", "Gym"], 0],
-      ["Which character's story is bittersweet?", ["Dan", "Leon", "Art", "Scott"], 0],
-      ["What is the show's signature comedy style?", ["Observational", "Slapstick only", "Farce", "Musical"], 0],
-      ["Which character's jokes cut deepest?", ["Darlene", "DJ", "Andy", "Mark"], 0],
-      ["What is the Season 9 setting shift?", ["Bigger & surreal", "Smaller", "Animated", "Silent"], 0],
-      ["Which character's heart is always visible?", ["Dan", "Leon", "Art", "Scott"], 0],
-      ["What is the Lunch Box's closing note?", ["Shared pride", "Bankruptcy", "Silence", "Feud"], 0],
-      ["Which character's evolution is most discussed?", ["Becky", "Art", "Scott", "Bonnie"], 0],
-      ["What is the ultimate truth of the finale?", ["Fiction & grief", "Sci-fi", "Heist", "Dream"], 0],
-      ["Which character's catchphrase energy endures?", ["Roseanne", "DJ", "Andy", "Jerry"], 0],
-      ["What is the diner's best-known menu joke?", ["Loose meat", "Caviar", "Sushi", "Fondue"], 0],
-      ["Which character's loyalty never wavers?", ["Dan", "Leon", "Art", "Scott"], 0],
-      ["What is the show's final image?", ["Family & couch", "Spaceship", "Courtroom", "Stadium"], 0],
-      ["Which character's humor is most physical?", ["Jackie", "DJ", "Andy", "Jerry"], 0],
-      ["What is the Lunch Box's enduring symbol?", ["Independence", "Greed", "Secrecy", "Status"], 0],
-      ["Which character's arc closes the book?", ["Roseanne", "Art", "Scott", "Bonnie"], 0],
-      ["What is the legacy of the original run?", ["Landmark sitcom", "Pilot only", "Short run", "Spin-off"], 0]
-    ],
-    4: [
-      ["Which network premiered Roseanne in October 1988?", ["ABC", "CBS", "NBC", "FOX"], 0],
-      ["Who was the executive producer behind Carsey-Werner?", ["Marcy Carsey & Tom Werner", "Chuck Lorre", "Norman Lear", "James L. Brooks"], 0],
-      ["Which writer from Roseanne later created The Big Bang Theory?", ["Chuck Lorre", "Joss Whedon", "Mike Schur", "Dan Harmon"], 0],
-      ["Which writer from Roseanne later created Buffy the Vampire Slayer?", ["Joss Whedon", "Chuck Lorre", "David Chase", "Vince Gilligan"], 0],
-      ["Who won the Emmy for Lead Actress in a Comedy Series for Roseanne?", ["Roseanne Barr", "Laurie Metcalf", "Sara Gilbert", "Estelle Parsons"], 0],
-      ["How many Emmys did Laurie Metcalf win for Jackie?", ["Three", "One", "Zero", "Five"], 0],
-      ["What is the name of the famous crochet blanket on the couch?", ["Granny-square afghan", "Paisley shawl", "Tartan throw", "Velvet quilt"], 0],
-      ["Which city's exterior home represents the Conners' house?", ["Evansville, Indiana", "Chicago, Illinois", "Peoria, Illinois", "Madison, Wisconsin"], 0],
-      ["What was the original title of the Roseanne pilot?", ["'Life and Stuff'", "'Lanford Nights'", "'The Conners'", "'Blue Collar'"], 0],
-      ["Who composed the bluesy opening theme?", ["W. G. Snuffy Walden", "Danny Elfman", "John Williams", "Hans Zimmer"], 0],
-      ["Which harmonica player appeared on Season 9's theme?", ["John Popper", "Stevie Wonder", "Bob Dylan", "Neil Young"], 0],
-      ["What decade defined Roseanne's original broadcast run?", ["1980s–1990s", "1960s–1970s", "2000s–2010s", "1950s"], 0],
-      ["Which sitcom trait did Roseanne break in 1988?", ["Idealized wealth", "Live studio audience", "Multi-cam format", "Theme song"], 0],
-      ["What is the name of the Conner family's bowling alley?", ["Lanford Lanes", "Strike City", "Pin Palace", "Alley Cats"], 0],
-      ["Who played Roseanne's mother Bev?", ["Estelle Parsons", "Bea Arthur", "Rue McClanahan", "Betty White"], 0],
-      ["Who played Dan's father Ed?", ["Ned Beatty", "Jack Klugman", "Tony Randall", "Carroll O'Connor"], 0],
-      ["Who played Roseanne's father Al?", ["John Randolph", "Henry Fonda", "James Stewart", "Walter Matthau"], 0],
-      ["Which comedian wrote for Roseanne early in their career?", ["Norm Macdonald", "Jerry Seinfeld", "Chris Rock", "Dave Chappelle"], 0],
-      ["What was the show's ratings peak era?", ["Early 1990s", "1985", "2005", "2012"], 0],
-      ["Which cast member stayed across all 9 original seasons?", ["John Goodman", "None", "Only guests", "Only Leon"], 0],
-      ["What is the Conner family's home-state region?", ["Midwest", "Pacific Northwest", "New England", "Southwest"], 0],
-      ["Which character's recasting is famous in TV history?", ["Becky Conner", "Dan Conner", "Jackie Harris", "DJ Conner"], 0],
-      ["What was the show's approach to studio applause?", ["Live audience", "No audience", "Cartoon laugh", "Silence"], 0],
-      ["Which writer/producer shaped the Season 1 writers' room?", ["Matt Williams", "Aaron Sorkin", "David Simon", " Damon Lindelof"], 0],
-      ["What is the name of the Conner's diner venture?", ["The Lunch Box", "Mel's Diner", "Flo's", "Arnold's"], 0],
-      ["Which character had a notable arc with addiction/recovery?", ["None main", "Dan", "Jackie", "Leon"], 0],
-      ["What is the show's signature comedic device?", ["Banter & timing", "CGI", "Musical numbers", "Flashbacks"], 0],
-      ["Which holiday episodes became annual events?", ["Halloween", "Flag Day", "Groundhog Day", "Arbor Day"], 0],
-      ["What is the Conner family's relationship to pop culture?", ["Self-aware", "Isolated", "Academic", "Royal"], 0],
-      ["Which actress played original Becky?", ["Lecy Goranson", "Sarah Chalke", "Alicia Silverstone", "Melissa Joan Hart"], 0],
-      ["Which actress played second Becky?", ["Sarah Chalke", "Lecy Goranson", "Tiffani Thiessen", " Jennie Garth"], 0],
-      ["What is the show's total original episode count?", ["222", "150", "180", "300"], 0],
-      ["Which character's marriage sparked a Season 6 shift?", ["Darlene", "Leon", "Art", "Bonnie"], 0],
-      ["What is the Conner's kitchen color palette?", ["Warm & lived-in", "All white", "Neon", "Monochrome"], 0],
-      ["Which actor played Mark Healy?", ["Glenn Quinn", "River Phoenix", "Luke Perry", "Jason Priestley"], 0],
-      ["Which actor played David Healy?", ["Johnny Galecki", "Ethan Hawke", "Fred Savage", "Ben Savage"], 0],
-      ["What is the show's place in TV history?", ["Working-class landmark", "Sci-fi pioneer", "Soap opera", "Game show"], 0],
-      ["Which character is famous for 'Domestic Goddess'?", ["Roseanne", "Bev", "Jackie", "Nancy"], 0],
-      ["What is the name of the Conner's local bar?", ["The Lobo Lounge", "Cheers", "Moe's", "MacLaren's"], 0],
-      ["Which season ended with the lottery twist?", ["Season 9", "Season 1", "Season 4", "Season 7"], 0],
-      ["Who played Leon Carp?", ["Martin Mull", "Steve Martin", " Chevy Chase", "Bill Murray"], 0],
-      ["Who played Booker Brooks?", ["George Clooney", "Brad Pitt", "Matt Damon", "Ben Affleck"], 0],
-      ["Who played Crystal Anderson?", ["Natalie West", "Kathy Bates", "Holly Hunter", "Joan Cusack"], 0],
-      ["Who played Bonnie at The Lobo?", ["Bonnie Sheridan", "Cyndi Lauper", "Madonna", "Cher"], 0],
-      ["Which character's name is David Jacob Conner?", ["DJ", "Dan", "Jerry", "Mark"], 0],
-      ["What is the Conner family's primary setting?", ["Living room & kitchen", "Office tower", "Penthouse", "Spaceship"], 0],
-      ["Which element makes the opening credits iconic?", ["Family portraits & music", "Car chase", "Animation", "Monologue"], 0],
-      ["What is the show's enduring comedic strength?", ["Honesty", "Glamour", "Mystery", "Action"], 0],
-      ["Which character is Jackie's son?", ["Andy", "Jerry", "Lonnie", "Harris"], 0],
-      ["Which character is Darlene's daughter?", ["Harris", "Andy", "Jerry", "Lonnie"], 0],
-      ["Which character is Crystal's son?", ["Lonnie", "Andy", "Jerry", "Harris"], 0],
-      ["Which character is Roseanne and Dan's 4th child?", ["Jerry", "Andy", "Lonnie", "Harris"], 0],
-      ["What is the Conner family's attitude toward pretense?", ["Dismissive", " Reverent", "Envious", "Formal"], 0],
-      ["Which season introduced Dan's heart storyline?", ["Season 9 finale", "Season 1", "Season 2", "Season 3"], 0],
-      ["What is the show's signature opening prop?", ["Sofa & afghan", "Desk", "Barstool", "Podium"], 0],
-      ["Which character's comedic timing is legendary?", ["Laurie Metcalf", "None", "Extras", "Cameos"], 0],
-      ["What is the Lanford setting's main appeal?", ["Relatability", "Exoticism", "Wealth", "Sci-fi"], 0],
-      ["Which award body honored the cast repeatedly?", ["Emmys", "Grammys", "Tonys", "Oscars"], 0],
-      ["What is the Conner family's final joke in the finale?", ["Meta authorship", "Lottery win", "Move to Paris", "Sitcom rerun"], 0],
-      ["Which character's name is Roseanne's sister?", ["Jackie", "Crystal", "Nancy", "Bonnie"], 0],
-      ["What is the show's core premise?", ["Working-class family", "Spy agency", "Medical drama", "Legal firm"], 0],
-      ["Which decade saw the finale air?", ["1990s", "1970s", "2000s", "2010s"], 0],
-      ["What is the Conner family's ultimate legacy?", ["Unfiltered laughs", "High fashion", "Corporate empire", "Sci-fi lore"], 0],
-      ["Which character's voice defines the show?", ["Roseanne Conner", "Art", "Scott", "Bonnie"], 0],
-      ["What is the final verdict on Lanford trivia?", ["Classic TV", "Obscure", "Fiction-free", "Unscripted"], 0]
-    ]
-  };
-
   LEVELS.forEach((lvl) => {
     const base = CORE_QUESTIONS_BY_LEVEL[lvl.id];
-    const extras = variantsByLevel[lvl.id] || [];
     const list = base.map(([q, opts, ans]) => [q, [...opts], ans]);
-    extras.forEach(([q, opts, ans]) => {
-      if (list.length < 110) list.push([q, [...opts], ans]);
-    });
     let idx = 0;
-    while (list.length < 105) {
+    while (list.length < 40) {
       const src = base[idx % base.length];
       list.push([src[0], [...src[1]], src[2]]);
       idx++;
@@ -1649,7 +970,6 @@ function buildExpandedBank() {
   });
   return bank;
 }
-
 const QUESTION_BANK_BY_LEVEL = buildExpandedBank();
 
 function shuffleInPlace(arr) {
@@ -1659,7 +979,6 @@ function shuffleInPlace(arr) {
   }
   return arr;
 }
-
 function shuffleQuestionChoices([qText, opts, correctIdx]) {
   const tagged = opts.map((opt, i) => ({ opt, isCorrect: i === correctIdx }));
   shuffleInPlace(tagged);
@@ -1670,21 +989,17 @@ function shuffleQuestionChoices([qText, opts, correctIdx]) {
   };
 }
 
-// ==================== HUD, NAVIGATION & QUIZ ====================
 function updateHUD() {
   document.getElementById("hud-cash").textContent = state.cash;
   document.getElementById("hud-hearts").textContent = "❤️".repeat(Math.max(0, state.hearts)) + "🖤".repeat(Math.max(0, 5 - state.hearts));
   updateAudioChip();
 }
-
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   const target = document.getElementById(id);
   if (target) target.classList.add("active");
   if (typeof window.setConfettiActive === "function") window.setConfettiActive(id === "screen-menu");
-  if (id === "screen-menu" && typeof window.resetCastAnimation === "function") window.resetCastAnimation();
 }
-
 function renderMap() {
   const unlockAll = document.getElementById("toggle-unlock-all").checked;
   const wrap = document.getElementById("map-list");
@@ -1699,7 +1014,6 @@ function renderMap() {
     wrap.appendChild(card);
   });
 }
-
 function renderBadges() {
   const wrap = document.getElementById("badges-grid");
   wrap.innerHTML = "";
@@ -1713,7 +1027,6 @@ function renderBadges() {
 }
 
 let quiz = { levelId: 0, questions: [], idx: 0, score: 0, streak: 0, timer: null, timeLeft: 20, answered: false, isDaily: false };
-
 function startQuiz(levelId, isDaily = false) {
   if (!state.muted) unlockAudio();
   const safeLevel = Math.max(0, Math.min(LEVELS.length - 1, Number(levelId) || 0));
@@ -1741,7 +1054,6 @@ function startQuiz(levelId, isDaily = false) {
   showScreen("screen-quiz");
   loadQuestion();
 }
-
 function loadQuestion() {
   clearInterval(quiz.timer);
   quiz.answered = false;
@@ -1770,12 +1082,10 @@ function loadQuestion() {
     if (quiz.timeLeft <= 0) { clearInterval(quiz.timer); handleAnswer(-1); }
   }, 1000);
 }
-
 function updateTimerUI() {
   document.getElementById("quiz-timer-text").textContent = quiz.timeLeft + "s";
   document.getElementById("timer-bar").style.width = ((quiz.timeLeft / 20) * 100) + "%";
 }
-
 function handleAnswer(choice) {
   if (quiz.answered) return;
   quiz.answered = true;
@@ -1801,7 +1111,6 @@ function handleAnswer(choice) {
     else loadQuestion();
   }, 950);
 }
-
 function finishQuiz() {
   clearInterval(quiz.timer);
   const total = quiz.questions.length;
@@ -1824,7 +1133,6 @@ function finishQuiz() {
   document.getElementById("modal-summary").classList.add("show");
 }
 
-// Direct & delegated button wiring
 document.querySelectorAll("[data-back]").forEach(btn => btn.addEventListener("click", () => showScreen(btn.dataset.back)));
 document.getElementById("btn-music").addEventListener("click", () => {
   state.muted = !state.muted;
@@ -1845,7 +1153,6 @@ document.getElementById("btn-quit-quiz").addEventListener("click", () => { clear
 document.getElementById("modal-btn-next").addEventListener("click", () => { document.getElementById("modal-summary").classList.remove("show"); renderMap(); showScreen("screen-map"); });
 document.getElementById("modal-btn-menu").addEventListener("click", () => { document.getElementById("modal-summary").classList.remove("show"); showScreen("screen-menu"); });
 
-// Delegated fallback for Play button
 document.addEventListener("click", (e) => {
   const playBtn = e.target && e.target.closest ? e.target.closest("#btn-quick-play") : null;
   if (playBtn && document.getElementById("screen-menu").classList.contains("active")) {
@@ -1882,9 +1189,7 @@ document.getElementById("life-pass").addEventListener("click", (e) => {
 
 updateHUD();
 window.addEventListener("load", () => {
-  // Shuffle each level pool on every load
   Object.keys(QUESTION_BANK_BY_LEVEL).forEach((k) => shuffleInPlace(QUESTION_BANK_BY_LEVEL[k]));
-  if (typeof window.resetCastAnimation === "function") window.resetCastAnimation();
   const logoImg = document.getElementById("menu-logo");
   if (logoImg && (!logoImg.complete || logoImg.naturalWidth === 0)) {
     logoImg.style.display = "none";
@@ -1895,4 +1200,3 @@ window.addEventListener("load", () => {
 </script>
 </body>
 </html>
-```
